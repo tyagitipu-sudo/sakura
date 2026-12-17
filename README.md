@@ -21,6 +21,8 @@ Open source game with mechanics similar to Catan.
 - `Cities and Knights` (Mode `2`)
 - `Seafarers` (Mode `3`)
 
+Base games with 5-6 players automatically use the `Base 5-6 Players` board (30 hexes, 11 harbors) with the larger bank and development deck, plus the Special Build Phase.
+
 ### Seafarers MVP
 
 The current Seafarers rollout includes:

@@ -58,6 +58,16 @@ Status: Implemented.
 
 Primary references: `entities/game_mode.go`, `game/state.go`, `ui/src/lobby.ts`.
 
+### 5-6 players (extension rules)
+
+Status: Implemented for Base. Applies when a game starts with 5 or more players (`entities.IsLargeGame`).
+
+- Board: if the selected map is `Base`, the game switches to `Base 5-6 Players` at start. This 30-hex board has rows of 3-4-5-6-5-4-3: 6 forest, 6 pasture, 6 fields, 5 hills, 5 mountains, 2 deserts, 28 number tokens, and 11 harbors (5 generic 3:1, 2 wool 2:1, one 2:1 each for wood, brick, wheat, ore). Other maps are left as chosen. Hosts can also pick `Base 5-6 Players` directly for any player count.
+- Bank: 24 of each resource (all modes) and a 34-card development deck (20 Knight, 5 VP, 3 Road Building, 3 Year of Plenty, 3 Monopoly) in Base/Seafarers.
+- Special Build Phase: lobby turns `SpecialBuild` on when max players is above 4 (already implemented).
+
+Primary references: `maps/main.go`, `entities/card.go`, `entities/bank.go`, `game/game.go`, `game/five_six_player_test.go`.
+
 ## Cities and Knights (`Mode = 2`)
 
 Status: Implemented in current runtime.

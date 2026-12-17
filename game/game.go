@@ -358,6 +358,12 @@ func (game *Game) Initialize(id string, numPlayers uint16) (*Game, error) {
 	if game.Settings.MapDefn == nil {
 		game.Settings.MapDefn = maps.GetBaseMap()
 	}
+	// The standard board is too small for 5-6 players: switch to the
+	// extension board automatically. Other maps are left as chosen.
+	if entities.IsLargeGame(numPlayers) && game.Settings.MapDefn.Name == maps.BaseMapName {
+		game.Settings.MapDefn = maps.GetFiveSixPlayerMap()
+		game.Settings.MapName = maps.FiveSixPlayerMapName
+	}
 	game.configureScenarioHooks()
 
 	// Initialize graph
@@ -399,7 +405,7 @@ func (game *Game) InitWithGameMode() error {
 	game.CurrentPlayer = players[0]
 
 	// Init bank
-	game.Bank, _ = entities.GetNewBank(game.Mode)
+	game.Bank, _ = entities.GetNewBankForPlayers(game.Mode, game.NumPlayers)
 
 	// Extra points
 	game.ExtraVictoryPoints = &entities.ExtraVictoryPoints{}

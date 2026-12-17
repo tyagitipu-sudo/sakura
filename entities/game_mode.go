@@ -13,6 +13,18 @@ const (
 	IQBaseYearOfPlenty int16    = 2
 	IQBaseMonopoly     int16    = 2
 
+	// 5-6 player extension totals (base deck plus extension cards).
+	IQLargeResource     int16 = 24
+	IQLargeKnight       int16 = 20
+	IQLargeVP           int16 = 5
+	IQLargeRoadBuilding int16 = 3
+	IQLargeYearOfPlenty int16 = 3
+	IQLargeMonopoly     int16 = 3
+
+	// LargeGameMinPlayers is the player count at which the 5-6 player
+	// extension rules (bigger bank, bigger deck, bigger board) apply.
+	LargeGameMinPlayers uint16 = 5
+
 	IQCKCommodity int16 = 12
 
 	SlowSpeed   string = "slow"
@@ -25,6 +37,11 @@ const (
 	Speed120s string = "120s"
 	Speed200m string = "200m"
 )
+
+// IsLargeGame reports whether the 5-6 player extension rules apply.
+func IsLargeGame(numPlayers uint16) bool {
+	return numPlayers >= LargeGameMinPlayers
+}
 
 type GameSettings struct {
 	Mode          GameMode

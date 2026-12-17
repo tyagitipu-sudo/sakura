@@ -102,6 +102,14 @@ Entry format:
 - Evidence: N/A
 - Next action: run structured Base parity audit and populate entries.
 
+- Area: 5-6 player extension (board, bank, development deck)
+- Mode: Base
+- Rulebook: Catan 5-6 Player Extension (not in `docs/rulebooks/`)
+- Repo status: partial
+- Notes: 30-hex board, 11 harbors, 24-card resource supply and 34-card development deck are used for 5+ players. Harbor positions are spaced evenly around the coast rather than copied from the printed frame, and harbor types are shuffled across those positions. Seafarers and Cities and Knights 5-6 player boards are not implemented; their scenario maps are unchanged for 5-6 players.
+- Evidence: `maps/main.go`, `entities/card.go`, `game/five_six_player_test.go`
+- Next action: add 5-6 player maps for Seafarers and Cities and Knights.
+
 ### Cities and Knights
 
 - Area: Full parity audit coverage
