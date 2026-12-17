@@ -1,3 +1,8 @@
+Kenney Hexagon Pack (terrain tiles), CC0 1.0, https://kenney.nl/assets/hexagon-pack
+Twemoji (resource icons) by Twitter, Inc. and other contributors, CC BY 4.0, https://github.com/twitter/twemoji
+game-icons.net (development card icons) by Lorc, Delapouite and contributors, CC BY 3.0, https://game-icons.net
+The full list is shown in the game at /credits (ui/pages/credits.tsx).
+
 https://opengameart.org/content/trading-card-template
 <a href='https://www.freepik.com/vectors/pattern'>Pattern vector created by starline - www.freepik.com</a>
 

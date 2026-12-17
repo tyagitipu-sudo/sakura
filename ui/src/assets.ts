@@ -88,12 +88,12 @@ export function assignTexture(
 }
 
 /************************* Tile Textures *******************************/
-import tileTexDesert from "../assets/runtime/base/board/textures/tile-desert.svg";
-import tileTexWood from "../assets/runtime/base/board/textures/tile-wood.svg";
-import tileTexBrick from "../assets/runtime/base/board/textures/tile-brick.svg";
-import tileTexWool from "../assets/runtime/base/board/textures/tile-wool.svg";
-import tileTexWheat from "../assets/runtime/base/board/textures/tile-wheat.svg";
-import tileTexOre from "../assets/runtime/base/board/textures/tile-ore.svg";
+import tileTexDesert from "../assets/runtime/base/board/textures/tile-desert.png";
+import tileTexWood from "../assets/runtime/base/board/textures/tile-wood.png";
+import tileTexBrick from "../assets/runtime/base/board/textures/tile-brick.png";
+import tileTexWool from "../assets/runtime/base/board/textures/tile-wool.png";
+import tileTexWheat from "../assets/runtime/base/board/textures/tile-wheat.png";
+import tileTexOre from "../assets/runtime/base/board/textures/tile-ore.png";
 import tileTexGold from "../assets/runtime/base/board/textures/tile-gold.svg";
 import tileTexSea from "../assets/runtime/base/board/textures/tile-sea.svg";
 import tileTexFog from "../assets/runtime/base/board/textures/tile-fog.svg";

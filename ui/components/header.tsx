@@ -79,6 +79,9 @@ const Header: FunctionComponent<{
                             <Link href="/maps" className={linkClass}>
                                 Map Editor
                             </Link>
+                            <Link href="/credits" className={linkClass}>
+                                Credits
+                            </Link>
                         </Popover.Group>
                         <div className="flex items-center md:ml-12">
                             <Link
@@ -155,6 +158,9 @@ const Header: FunctionComponent<{
                                 </Link>
                                 <Link href="/maps" className={linkClass}>
                                     Map Editor
+                                </Link>
+                                <Link href="/credits" className={linkClass}>
+                                    Credits
                                 </Link>
                                 <Link
                                     href="/choose-profile"
