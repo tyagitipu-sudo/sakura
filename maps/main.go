@@ -7,6 +7,7 @@ import (
 
 const (
 	BaseMapName                  = "Base"
+	FiveSixPlayerMapName         = "Base 5-6 Players"
 	SeafarersHeadingForNewShores = "Seafarers - Heading for New Shores"
 )
 
@@ -16,10 +17,20 @@ func GetBaseMap() *entities.MapDefinition {
 	return &defn
 }
 
+// GetFiveSixPlayerMap returns the 30-hex board used by the 5-6 player
+// extension, with 11 harbors.
+func GetFiveSixPlayerMap() *entities.MapDefinition {
+	var defn entities.MapDefinition
+	json.Unmarshal([]byte(fiveSixPlayerMap), &defn)
+	return &defn
+}
+
 func GetMapByName(name string) *entities.MapDefinition {
 	switch name {
 	case BaseMapName:
 		return GetBaseMap()
+	case FiveSixPlayerMapName:
+		return GetFiveSixPlayerMap()
 	case SeafarersHeadingForNewShores:
 		var defn entities.MapDefinition
 		json.Unmarshal([]byte(seafarersHeadingForNewShores), &defn)
@@ -40,6 +51,7 @@ func GetMapByName(name string) *entities.MapDefinition {
 func GetOfficialMapNames() []string {
 	return []string{
 		BaseMapName,
+		FiveSixPlayerMapName,
 		SeafarersHeadingForNewShores,
 		SeafarersFourIslands,
 		SeafarersFogIslands,
@@ -49,20 +61,26 @@ func GetOfficialMapNames() []string {
 
 const baseMap = `{"name":"Base","order":[false,true,false,true,false],"ports":[6,6,6,6,1,2,3,4,5],"port_coordinates":[{"C1":{"X":2,"Y":8},"C2":{"X":2,"Y":6}},{"C1":{"X":4,"Y":2},"C2":{"X":6,"Y":0}},{"C1":{"X":10,"Y":0},"C2":{"X":12,"Y":2}},{"C1":{"X":16,"Y":4},"C2":{"X":18,"Y":6}},{"C1":{"X":20,"Y":10},"C2":{"X":20,"Y":12}},{"C1":{"X":18,"Y":16},"C2":{"X":16,"Y":18}},{"C1":{"X":12,"Y":20},"C2":{"X":10,"Y":22}},{"C1":{"X":6,"Y":22},"C2":{"X":4,"Y":20}},{"C1":{"X":2,"Y":16},"C2":{"X":2,"Y":14}}],"numbers":[2,3,3,4,4,5,5,6,6,8,8,9,9,10,10,11,11,12],"tiles":[0,1,1,1,1,2,2,2,3,3,3,3,4,4,4,4,5,5,5],"map":[[8,9,9,9,8],[9,9,9,9,8],[9,9,9,9,9],[9,9,9,9,8],[8,9,9,9,8]]}`
 
-const baseBig = `{
-		"name": "Base Big",
+// fiveSixPlayerMap is the 5-6 player extension board: 30 hexes in rows of
+// 3-4-5-6-5-4-3. Terrain: 6 forest, 6 pasture, 6 fields, 5 hills,
+// 5 mountains, 2 deserts. 28 number tokens. 11 harbors (5 generic 3:1, and
+// 2:1 for wood, brick, wheat, ore and two for wool), spaced around the coast.
+const fiveSixPlayerMap = `{
+		"name": "Base 5-6 Players",
 		"order": [true, false, true, false, true, false, true],
-		"ports": [6, 6, 6, 6, 1, 2, 3, 4, 5],
+		"ports": [6, 6, 6, 6, 6, 1, 2, 3, 3, 4, 5],
 		"port_coordinates": [
-			{ "C1": {"X": 6, "Y": 30}, "C2": {"X": 4, "Y": 28} },
-			{ "C1": {"X": 2, "Y": 24}, "C2": {"X": 2, "Y": 22} },
-			{ "C1": {"X": -2, "Y": 16}, "C2": {"X": -2, "Y": 14} },
-			{ "C1": {"X": 2, "Y": 6}, "C2": {"X": 4, "Y": 4} },
-			{ "C1": {"X": 14, "Y": 0}, "C2": {"X": 16, "Y": 2} },
-			{ "C1": {"X": 18, "Y": 8}, "C2": {"X": 20, "Y": 10} },
-			{ "C1": {"X": 20, "Y": 18}, "C2": {"X": 20, "Y": 20} },
-			{ "C1": {"X": 18, "Y": 24}, "C2": {"X": 16, "Y": 26} },
-			{ "C1": {"X": 12, "Y": 28}, "C2": {"X": 10, "Y": 30} }
+			{ "C1": {"X": -2, "Y": 14}, "C2": {"X": 0, "Y": 12} },
+			{ "C1": {"X": 2, "Y": 8}, "C2": {"X": 2, "Y": 6} },
+			{ "C1": {"X": 6, "Y": 0}, "C2": {"X": 8, "Y": 2} },
+			{ "C1": {"X": 12, "Y": 2}, "C2": {"X": 14, "Y": 0} },
+			{ "C1": {"X": 18, "Y": 6}, "C2": {"X": 18, "Y": 8} },
+			{ "C1": {"X": 20, "Y": 12}, "C2": {"X": 22, "Y": 14} },
+			{ "C1": {"X": 20, "Y": 20}, "C2": {"X": 18, "Y": 22} },
+			{ "C1": {"X": 16, "Y": 26}, "C2": {"X": 16, "Y": 28} },
+			{ "C1": {"X": 10, "Y": 30}, "C2": {"X": 8, "Y": 28} },
+			{ "C1": {"X": 4, "Y": 28}, "C2": {"X": 4, "Y": 26} },
+			{ "C1": {"X": 0, "Y": 20}, "C2": {"X": 0, "Y": 18} }
 		],
 		"numbers": [2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12],
 		"tiles": [0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5],

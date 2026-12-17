@@ -120,12 +120,18 @@ func newHand() *Hand {
 }
 
 func GetNewHand(g GameMode, isBank bool) (*Hand, error) {
+	return GetNewHandForPlayers(g, isBank, 0)
+}
+
+// GetNewHandForPlayers builds a hand. For the bank (isBank), quantities are
+// sized for numPlayers; player hands always start empty.
+func GetNewHandForPlayers(g GameMode, isBank bool, numPlayers uint16) (*Hand, error) {
 	hand := newHand()
 
 	addCard := func(hand *Hand, c CardType) {
 		quantity := int16(0)
 		if isBank {
-			quantity = GetInitialCardQuantity(g, c)
+			quantity = GetInitialCardQuantityForPlayers(g, c, numPlayers)
 		}
 		hand.addCardDeck(&CardDeck{Type: c, Quantity: quantity})
 	}
@@ -138,7 +144,7 @@ func GetNewHand(g GameMode, isBank bool) (*Hand, error) {
 
 	switch g {
 	case Base, Seafarers:
-		knightQuantity, vpQuantity, roadBuildingQuantity, yearOfPlentyQuantity, monopolyQuantity := GetInitialDevelopmentCardQuantity(isBank)
+		knightQuantity, vpQuantity, roadBuildingQuantity, yearOfPlentyQuantity, monopolyQuantity := GetInitialDevelopmentCardQuantityForPlayers(isBank, numPlayers)
 		hand.addDevelopmentCardDeck(DevelopmentCardDeck{Type: DevelopmentCardKnight, Quantity: knightQuantity})
 		hand.addDevelopmentCardDeck(DevelopmentCardDeck{Type: DevelopmentCardVictoryPoint, Quantity: vpQuantity})
 		hand.addDevelopmentCardDeck(DevelopmentCardDeck{Type: DevelopmentCardRoadBuilding, Quantity: roadBuildingQuantity})

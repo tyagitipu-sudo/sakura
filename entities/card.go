@@ -106,29 +106,40 @@ const (
 )
 
 func GetInitialDevelopmentCardQuantity(isBank bool) (int16, int16, int16, int16, int16) {
-	knightQuantity := int16(0)
-	vpQuantity := int16(0)
-	roadBuildingQuantity := int16(0)
-	yearOfPlentyQuantity := int16(0)
-	monopolyQuantity := int16(0)
+	return GetInitialDevelopmentCardQuantityForPlayers(isBank, 0)
+}
 
-	if isBank {
-		knightQuantity = IQBaseKnight
-		vpQuantity = IQBaseVP
-		roadBuildingQuantity = IQBaseRoadBuilding
-		yearOfPlentyQuantity = IQBaseYearOfPlenty
-		monopolyQuantity = IQBaseMonopoly
+// GetInitialDevelopmentCardQuantityForPlayers returns the bank's starting
+// development card counts (knight, VP, road building, year of plenty,
+// monopoly). Games with 5 or more players use the 5-6 player extension deck.
+func GetInitialDevelopmentCardQuantityForPlayers(isBank bool, numPlayers uint16) (int16, int16, int16, int16, int16) {
+	if !isBank {
+		return 0, 0, 0, 0, 0
 	}
 
-	return knightQuantity, vpQuantity, roadBuildingQuantity, yearOfPlentyQuantity, monopolyQuantity
+	if IsLargeGame(numPlayers) {
+		return IQLargeKnight, IQLargeVP, IQLargeRoadBuilding, IQLargeYearOfPlenty, IQLargeMonopoly
+	}
+
+	return IQBaseKnight, IQBaseVP, IQBaseRoadBuilding, IQBaseYearOfPlenty, IQBaseMonopoly
 }
 
 func GetInitialCardQuantity(g GameMode, t CardType) int16 {
+	return GetInitialCardQuantityForPlayers(g, t, 0)
+}
+
+// GetInitialCardQuantityForPlayers returns the bank's starting count for a
+// card type. Games with 5 or more players use the 5-6 player extension's
+// larger resource supply.
+func GetInitialCardQuantityForPlayers(g GameMode, t CardType, numPlayers uint16) int16 {
 	if t == CardTypeWood ||
 		t == CardTypeBrick ||
 		t == CardTypeWool ||
 		t == CardTypeWheat ||
 		t == CardTypeOre {
+		if IsLargeGame(numPlayers) {
+			return IQLargeResource
+		}
 		return IQBaseResource
 	}
 
@@ -141,8 +152,14 @@ func GetInitialCardQuantity(g GameMode, t CardType) int16 {
 }
 
 func GenerateDevelopmentCardOrder() []DevelopmentCardType {
+	return GenerateDevelopmentCardOrderForPlayers(0)
+}
+
+// GenerateDevelopmentCardOrderForPlayers shuffles the development deck sized
+// for the given number of players.
+func GenerateDevelopmentCardOrderForPlayers(numPlayers uint16) []DevelopmentCardType {
 	order := make([]DevelopmentCardType, 0)
-	knightQuantity, vpQuantity, roadBuildingQuantity, yearOfPlentyQuantity, monopolyQuantity := GetInitialDevelopmentCardQuantity(true)
+	knightQuantity, vpQuantity, roadBuildingQuantity, yearOfPlentyQuantity, monopolyQuantity := GetInitialDevelopmentCardQuantityForPlayers(true, numPlayers)
 	developmentCards := make(map[DevelopmentCardType]int16)
 	developmentCards[DevelopmentCardKnight] = knightQuantity
 	developmentCards[DevelopmentCardVictoryPoint] = vpQuantity
