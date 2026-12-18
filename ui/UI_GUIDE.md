@@ -108,6 +108,10 @@ npm run dev
 - Put reusable styling primitives in `ui/src/uiConfig/tokens.ts`, semantic section defaults in `ui/src/uiConfig/sections/*`, and shared read accessors in `ui/src/uiConfig/selectors/*`.
 - Feature modules should prefer selectors/helpers over deep object traversal so the config shape can evolve without widespread callsite churn.
 
+## Table Mode Page
+
+`pages/table.tsx` is the projector board for in-person play (rules in `../docs/GAME_RULES_SPEC.md`, "Table mode"). It renders an SVG board (no PixiJS) from the same tile textures as the game (`assets/runtime/base/board/textures/tile-*.png`) and plays `public/assets/shared/sound/dice.mp3` and `robber.mp3`. The pure logic is in `src/table/model.ts` and is covered by `npm test`.
+
 ## API Routes in This App
 
 API routes live under `ui/pages/api/*` and include:
