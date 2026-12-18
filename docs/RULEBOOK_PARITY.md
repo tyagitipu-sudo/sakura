@@ -24,15 +24,6 @@ Entry format:
 - `Evidence`: code path and/or tests
 - `Next action`: optional follow-up
 
-## House Features
-
-- `Area`: Trading with "?" cards
-- `Mode`: Base / Cities and Knights / Seafarers
-- `Rulebook`: Base rules, Trade (domestic trade)
-- `Repo status`: intentional deviation (addition)
-- `Notes`: offers may name "?" cards on one side; they cannot be accepted directly and are answered with counter-offers of real cards. Completed trades always move real cards only, so the rulebook trade itself is unchanged.
-- `Evidence`: `game/actions.go`, `game/trade_wildcard_test.go`
-
 ## Current Snapshot (Initial)
 
 ### Seafarers
@@ -118,14 +109,6 @@ Entry format:
 - Notes: 30-hex board, 11 harbors, 24-card resource supply and 34-card development deck are used for 5+ players. Harbor positions are spaced evenly around the coast rather than copied from the printed frame, and harbor types are shuffled across those positions. Seafarers and Cities and Knights 5-6 player boards are not implemented; their scenario maps are unchanged for 5-6 players.
 - Evidence: `maps/main.go`, `entities/card.go`, `game/five_six_player_test.go`
 - Next action: add 5-6 player maps for Seafarers and Cities and Knights.
-
-- Area: Table mode (projector board, `/table`)
-- Mode: Base, 3-6 players, in-person
-- Rulebook: Base rulebook and 5-6 Player Extension
-- Repo status: partial (by design)
-- Notes: Board setup deviates from the rulebook's fixed spiral of lettered tokens: tokens are shuffled and re-dealt until no 6/8 touch. Harbors are evenly spaced, not copied from the printed frame. Production does not apply the bank-shortage rule because the bank is physical. Building costs, the distance rule, starting resources, trading, development cards, awards and the Special Build Phase are left to the players.
-- Evidence: `ui/src/table/model.ts`, `ui/src/table/model.test.ts`
-- Next action: optional fixed "beginner" layout; possible camera tracking of physical pieces (later phase).
 
 ### Cities and Knights
 

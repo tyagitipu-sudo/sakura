@@ -1,14 +1,11 @@
-import type { NextPage } from "next";
-import Head from "next/head";
-import { useRouter } from "next/router";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import tileDesert from "../assets/runtime/base/board/textures/tile-desert.png";
-import tileWood from "../assets/runtime/base/board/textures/tile-wood.png";
-import tileBrick from "../assets/runtime/base/board/textures/tile-brick.png";
-import tileWool from "../assets/runtime/base/board/textures/tile-wool.png";
-import tileWheat from "../assets/runtime/base/board/textures/tile-wheat.png";
-import tileOre from "../assets/runtime/base/board/textures/tile-ore.png";
+import tileDesert from "../assets/tiles/tile-desert.png";
+import tileWood from "../assets/tiles/tile-wood.png";
+import tileBrick from "../assets/tiles/tile-brick.png";
+import tileWool from "../assets/tiles/tile-wool.png";
+import tileWheat from "../assets/tiles/tile-wheat.png";
+import tileOre from "../assets/tiles/tile-ore.png";
 
 import {
     HEX_SIZE,
@@ -40,7 +37,7 @@ import {
     type TablePlayer,
     type TableState,
     type Terrain,
-} from "../src/table/model";
+} from "./model";
 
 const STATE_KEY = "sakura.table.state.v1";
 const VIEW_KEY = "sakura.table.view.v1";
@@ -48,7 +45,7 @@ const HIGHLIGHT_MS = 12000;
 const ROLL_ANIM_MS = 700;
 const IDLE_HIDE_MS = 3000;
 
-const TILE_IMG: Record<Terrain, { src: string }> = {
+const TILE_IMG: Record<Terrain, string> = {
     desert: tileDesert,
     wood: tileWood,
     brick: tileBrick,
@@ -95,9 +92,9 @@ function loadView(key: string): ViewPrefs {
     }
 }
 
-function playSound(file: string) {
+function playSound(url: string) {
     try {
-        const a = new Audio(`/assets/shared/sound/${file}`);
+        const a = new Audio(url);
         a.play().catch(() => undefined);
     } catch {
         // sound is optional
@@ -245,7 +242,7 @@ const BoardSvg = memo(function BoardSvg({ state, view, highlight, dimOthers, mod
                             style={{ cursor: hexClickable ? "pointer" : undefined }}
                         >
                             <image
-                                href={TILE_IMG[h.terrain].src}
+                                href={TILE_IMG[h.terrain]}
                                 x={h.x - HEX_WIDTH / 2}
                                 y={h.y - HEX_SIZE}
                                 width={HEX_WIDTH}
@@ -461,6 +458,10 @@ function SetupScreen({ onStart, onCancel }: { onStart: (p: TablePlayer[], size: 
                         </button>
                     )}
                 </div>
+                <p className="text-xs opacity-50 mt-6">
+                    Terrain tiles: Kenney Hexagon Pack (CC0). Resource icons: Twemoji by Twitter, Inc. and
+                    contributors (CC BY 4.0). Sounds: earshot by Leon Lin (MIT).
+                </p>
             </div>
         </div>
     );
@@ -548,9 +549,17 @@ function LogPanel({
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
-const TablePage: NextPage = () => {
-    const router = useRouter();
-    const projector = router.query.view === "projector";
+export interface TableAppProps {
+    /** True for the map-only mirror window. */
+    projector: boolean;
+    /** False until the caller knows whether this is the projector window. */
+    ready: boolean;
+    /** URL that opens the projector window. */
+    projectorUrl: string;
+    sounds: { dice: string; robber: string };
+}
+
+export default function TableApp({ projector, ready, projectorUrl, sounds }: TableAppProps) {
     const viewKey = `${VIEW_KEY}.${projector ? "projector" : "main"}`;
 
     const [state, setStateRaw] = useState<TableState | null>(null);
@@ -598,7 +607,7 @@ const TablePage: NextPage = () => {
 
     // Load saved state and keep in sync with other windows.
     useEffect(() => {
-        if (!router.isReady) return;
+        if (!ready) return;
         const s = loadState();
         setStateRaw(s);
         setView(() => loadView(viewKey));
@@ -610,7 +619,7 @@ const TablePage: NextPage = () => {
         };
         window.addEventListener("storage", onStorage);
         return () => window.removeEventListener("storage", onStorage);
-    }, [router.isReady, viewKey, setView]);
+    }, [ready, viewKey, setView]);
 
     // Roll animation + highlight whenever a new roll shows up (here or from the other window).
     const latest = state ? lastRoll(state) : null;
@@ -626,13 +635,13 @@ const TablePage: NextPage = () => {
             frame++;
             setRolling([1 + ((frame * 7) % 6), 1 + ((frame * 5 + 3) % 6)]);
         }, 70);
-        playSound("dice.mp3");
+        playSound(sounds.dice);
         const done = window.setTimeout(() => {
             window.clearInterval(spin);
             setRolling(null);
             setShownRollId(latest.id);
             setDimOthers(true);
-            if (latest.total === 7) playSound("robber.mp3");
+            if (latest.total === 7) playSound(sounds.robber);
         }, ROLL_ANIM_MS);
         return () => {
             window.clearInterval(spin);
@@ -691,8 +700,8 @@ const TablePage: NextPage = () => {
     }, []);
 
     const openProjector = useCallback(() => {
-        window.open("/table?view=projector", "sakura-table-projector", "popup,width=1280,height=720");
-    }, []);
+        window.open(projectorUrl, "sakura-table-projector", "popup,width=1280,height=720");
+    }, [projectorUrl]);
 
     const onHex = useCallback(
         (id: number) => {
@@ -768,6 +777,10 @@ const TablePage: NextPage = () => {
         return () => window.removeEventListener("keydown", onKey);
     }, [setup, projector, mode, typed, doRoll, enterRoll, undo, poke, setView, setState, toggleFullscreen]);
 
+    useEffect(() => {
+        document.title = projector ? "Projector · Table mode" : "Table mode";
+    }, [projector]);
+
     if (!loaded) {
         return <div className="fixed inset-0 bg-black" />;
     }
@@ -775,9 +788,6 @@ const TablePage: NextPage = () => {
     if (!projector && (setup || !state)) {
         return (
             <>
-                <Head>
-                    <title>Table mode · SAKURA</title>
-                </Head>
                 <SetupScreen
                     onCancel={state ? () => setSetup(false) : undefined}
                     onStart={(players, size) => {
@@ -809,9 +819,6 @@ const TablePage: NextPage = () => {
             className="fixed inset-0 z-40 bg-black overflow-hidden select-none text-white"
             style={{ cursor: controlsVisible ? undefined : "none" }}
         >
-            <Head>
-                <title>{projector ? "Projector · SAKURA table" : "Table mode · SAKURA"}</title>
-            </Head>
             <style>{`
                 @keyframes tmPulse { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
                 .tm-pulse { animation: tmPulse 1.1s ease-in-out 6; will-change: opacity; }
@@ -1029,6 +1036,4 @@ const TablePage: NextPage = () => {
             </div>
         </div>
     );
-};
-
-export default TablePage;
+}

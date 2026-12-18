@@ -61,19 +61,6 @@ Status: Implemented.
 
 Primary references: `entities/game_mode.go`, `game/state.go`, `ui/src/lobby.ts`.
 
-### Trading with "?" cards (house feature)
-
-Status: Implemented (all modes). Not part of the official rules.
-
-- A player trade can hold "?" cards on one side: `TradeOfferDetails.Give[0]` or `Ask[0]` (`entities.TradeWildcardSlot`) counts them. It means "you name the cards here".
-- At least one real card must be in the trade, and "?" cannot be on both sides. The bank refuses "?", and an `auto` trade with "?" always goes to players.
-- An offer with "?" cannot be accepted or completed (`AcceptOffer`, `CloseOffer`). Other players answer it with a normal counter-offer of real cards, which the current player can then complete as usual.
-- Bots answer the current player's "?" offer with a counter-offer: they put in their most plentiful resource when asked to give, or ask for their scarcest resource when offered "?", and only send it if they would accept that trade.
-
-Primary references: `game/actions.go` (`CreateOffer`, `AcceptOffer`, `CloseOffer`), `game/ai.go` (`fillWildcardOffer`), `game/trade_wildcard_test.go`.
-
-
-
 ### 5-6 players (extension rules)
 
 Status: Implemented for Base. Applies when a game starts with 5 or more players (`entities.IsLargeGame`).
@@ -181,26 +168,6 @@ Primary references:
 - `maps/main.go`
 - `maps/seafarers_scenarios.go`
 - `docs/SEAFARERS_PARITY_CHECKLIST.md`
-
-## Table Mode (`/table`, projector board)
-
-Table mode is a separate, client-only page for in-person games. Players keep physical cards and pieces; the software only draws the board and tracks rolls. It does not use the game server, modes or maps above.
-
-- Setup: 3-6 players in turn order, each with a physical piece colour (red, blue, white, orange, green, brown). 3-4 players get the standard board (19 hexes, 9 harbors); 5-6 players get the 5-6 player board (30 hexes, 2 deserts, 28 number tokens, 11 harbors). The size can be overridden.
-- Board: terrain and number tokens are shuffled; tokens are re-dealt until no 6 and 8 are adjacent. Harbors are spaced evenly around the coast with shuffled types. "Reshuffle board" deals a new board until the first roll. The robber starts on a desert.
-- Rolls: Space rolls two software dice. A real roll is entered by typing the total and pressing Enter, or with the 2-12 buttons. Each roll is credited to the next player in turn order and the pointer advances; arrow keys move the pointer. Ctrl+Z undoes the last roll.
-- Highlight: hexes with the rolled number glow; other hexes dim for 12 seconds. A hex under the robber shows "BLOCKED" and produces nothing.
-- 7: nothing is produced; the screen reminds players that anyone with more than 7 cards discards half, and the next hex click moves the robber. The robber can also be moved at any time in Robber mode (R).
-- Pieces (optional): in Pieces mode (P) a corner click places the selected player's settlement, a second click upgrades it to a city, a third removes it. With pieces tracked, each roll lists what every player receives (1 per settlement, 2 per city).
-- Log (L): every roll and what it produced, plus per-player totals received and spent. Settlements and cities placed after the first roll are logged as spending; roads and development cards are logged with buttons in the log panel. Placements before the first roll are the free starting setup.
-- Not enforced (players handle it at the table): building costs and hand sizes, distance rule, bank shortages, starting resources, trading, development cards, Longest Road / Largest Army, victory points, and the 5-6 player Special Build Phase.
-- Display: the controls hide after 3 seconds without mouse movement, so the projector shows only the map, dice and roll result. "Projector window" opens `/table?view=projector`, a map-only window for a second screen that mirrors the main window. `[`/`]` resize the board, O rotates it 90 degrees, H hides the dice and roll overlays, F toggles full screen; these view settings are saved per window.
-- Low-power devices: the board is plain SVG with no blur filters, the highlight pulse stops after a few cycles, and the board does not re-render while the dice animate, so it runs on a Raspberry Pi 4 browser. The projector window only mirrors windows in the same browser on the same device, so on a Pi run the main `/table` page there with a keyboard or mouse.
-
-Primary references:
-- `ui/pages/table.tsx`
-- `ui/src/table/model.ts` (pure rules: board generation, production, log)
-- `ui/src/table/model.test.ts`
 
 ## Timer and Speed Expectations
 

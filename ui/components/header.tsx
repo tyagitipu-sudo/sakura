@@ -76,9 +76,6 @@ const Header: FunctionComponent<{
                             <Link href="/lobby" className={linkClass}>
                                 Lobby
                             </Link>
-                            <Link href="/table" className={linkClass}>
-                                Table Mode
-                            </Link>
                             <Link href="/maps" className={linkClass}>
                                 Map Editor
                             </Link>
@@ -158,9 +155,6 @@ const Header: FunctionComponent<{
                             <div className="grid grid-cols-1 gap-3">
                                 <Link href="/lobby" className={linkClass}>
                                     Lobby
-                                </Link>
-                                <Link href="/table" className={linkClass}>
-                                    Table Mode
                                 </Link>
                                 <Link href="/maps" className={linkClass}>
                                     Map Editor
