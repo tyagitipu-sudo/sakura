@@ -15,10 +15,11 @@ func TestSeafarersFogIslandsInitializeAndReveal(t *testing.T) {
 	g := &Game{
 		Store: &noopStore{},
 		Settings: entities.GameSettings{
-			Mode:          entities.Seafarers,
-			MapName:       maps.SeafarersFogIslands,
-			MapDefn:       defn,
-			VictoryPoints: 10,
+			Mode:    entities.Seafarers,
+			MapName: maps.SeafarersFogIslands,
+			MapDefn: defn,
+			// No host override: the scenario's own target should apply.
+			VictoryPoints: 0,
 			Speed:         entities.NormalSpeed,
 		},
 	}
