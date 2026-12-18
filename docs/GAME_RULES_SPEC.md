@@ -195,10 +195,10 @@ Table mode is a separate, client-only page for in-person games. Players keep phy
 - Log (L): every roll and what it produced, plus per-player totals received and spent. Settlements and cities placed after the first roll are logged as spending; roads and development cards are logged with buttons in the log panel. Placements before the first roll are the free starting setup.
 - Not enforced (players handle it at the table): building costs and hand sizes, distance rule, bank shortages, starting resources, trading, development cards, Longest Road / Largest Army, victory points, and the 5-6 player Special Build Phase.
 - Display: the controls hide after 3 seconds without mouse movement, so the projector shows only the map, dice and roll result. "Projector window" opens `/table?view=projector`, a map-only window for a second screen that mirrors the main window. `[`/`]` resize the board, O rotates it 90 degrees, H hides the dice and roll overlays, F toggles full screen; these view settings are saved per window.
-- Low-power devices: the board is plain SVG with no blur filters, the highlight pulse stops after a few cycles, and the board does not re-render while the dice animate, so it runs on a Raspberry Pi 4 browser. The projector window only mirrors windows in the same browser on the same device, so on a Pi run the main `/table` page there with a keyboard or mouse.
+- Low-power devices: the board is plain SVG with no blur filters, the highlight pulse stops after a few cycles, and the board does not re-render while the dice animate, so it runs on a Raspberry Pi 4 browser. The projector window only mirrors windows in the same browser on the same device, so on a Pi run the main page there with a keyboard or mouse. The Pi can run it with no PC from the offline file; see `docs/TABLE_MODE_PI.md`.
 
 Primary references:
-- `ui/pages/table.tsx`
+- `ui/pages/table.tsx`, `ui/components/table/TableApp.tsx`
 - `ui/src/table/model.ts` (pure rules: board generation, production, log)
 - `ui/src/table/model.test.ts`
 

@@ -25,7 +25,7 @@ Base games with 5-6 players automatically use the `Base 5-6 Players` board (30 h
 
 ### Table mode (projector)
 
-Open `/table` (header link "Table Mode") to play an in-person game with real cards and pieces around a projected board. It needs no backend, login or MongoDB: the board, the tracked pieces and the roll log live in the browser's `localStorage`. Roll with Space (or type the real dice total and press Enter), and the hexes that produce light up. See `docs/GAME_RULES_SPEC.md` ("Table mode") for the full behaviour.
+Open `/table` (header link "Table Mode") to play an in-person game with real cards and pieces around a projected board. It needs no backend, login or MongoDB: the board, the tracked pieces and the roll log live in the browser's `localStorage`. Roll with Space (or type the real dice total and press Enter), and the hexes that produce light up. See `docs/GAME_RULES_SPEC.md` ("Table mode") for the full behaviour. To run it on a Raspberry Pi with no PC, see `docs/TABLE_MODE_PI.md`.
 
 ### Seafarers MVP
 

@@ -238,7 +238,9 @@ Timer phase bumps happen through helper methods in:
 
 ## Table mode (`/table`)
 
-`ui/pages/table.tsx` is a client-only page that does not talk to the backend, websockets or MongoDB. Its state (`TableState` in `ui/src/table/model.ts`) is saved to `localStorage` under `sakura.table.state.v1`. A second window opened as `/table?view=projector` reads the same key and follows changes through the browser `storage` event, so both windows must be on the same browser and computer. View settings (zoom, rotation, overlays) are stored per window under `sakura.table.view.v1.main` / `.projector`.
+`ui/pages/table.tsx` (a thin wrapper around `ui/components/table/TableApp.tsx`) is a client-only page that does not talk to the backend, websockets or MongoDB. Its state (`TableState` in `ui/src/table/model.ts`) is saved to `localStorage` under `sakura.table.state.v1`. A second window opened as `/table?view=projector` reads the same key and follows changes through the browser `storage` event, so both windows must be on the same browser and computer. View settings (zoom, rotation, overlays) are stored per window under `sakura.table.view.v1.main` / `.projector`.
+
+The same component is also built into one offline HTML file (`table-standalone/catan-table.html`, entry `ui/src/table/standalone.tsx`) for running on a Raspberry Pi without a server; there the storage belongs to the `file://` page. See `TABLE_MODE_PI.md`.
 
 ## Data Model (MongoDB collections)
 

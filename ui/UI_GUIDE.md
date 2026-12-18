@@ -110,7 +110,7 @@ npm run dev
 
 ## Table Mode Page
 
-`pages/table.tsx` is the projector board for in-person play (rules in `../docs/GAME_RULES_SPEC.md`, "Table mode"). It renders an SVG board (no PixiJS) from the same tile textures as the game (`assets/runtime/base/board/textures/tile-*.png`) and plays `public/assets/shared/sound/dice.mp3` and `robber.mp3`. The pure logic is in `src/table/model.ts` and is covered by `npm test`.
+`pages/table.tsx` (wrapping `components/table/TableApp.tsx`) is the projector board for in-person play (rules in `../docs/GAME_RULES_SPEC.md`, "Table mode"). It renders an SVG board (no PixiJS) from the same tile textures as the game (`assets/runtime/base/board/textures/tile-*.png`) and plays `public/assets/shared/sound/dice.mp3` and `robber.mp3`. The pure logic is in `src/table/model.ts` and is covered by `npm test`. `npm run table:standalone` builds the same component into the offline single file `../table-standalone/catan-table.html` (images and sounds inlined) for a Raspberry Pi; rebuild and commit it after changing table mode (see `../docs/TABLE_MODE_PI.md`).
 
 ## API Routes in This App
 

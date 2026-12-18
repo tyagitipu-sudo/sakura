@@ -8,7 +8,8 @@
         "build": "next build",
         "start": "next start",
         "lint": "eslint . --ext .ts,.tsx",
-        "test": "node --test --experimental-strip-types src/**/*.test.ts"
+        "test": "node --test --experimental-strip-types src/**/*.test.ts",
+        "table:standalone": "node scripts/build-table-standalone.js"
     },
     "dependencies": {
         "@headlessui/react": "^1.7.17",
@@ -41,6 +42,7 @@
         "@types/validator": "^13.11.6",
         "@typescript-eslint/eslint-plugin": "^6.10.0",
         "autoprefixer": "^10.4.16",
+        "esbuild": "^0.28.2",
         "eslint": "^8.53.0",
         "eslint-config-next": "^14.0.2",
         "kenney-hexagon-pack": "^1.0.0",
