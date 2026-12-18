@@ -13,6 +13,7 @@ import { getThisPlayerOrder, getCommandHub, isSpectator } from "./ws";
 import * as windows from "./windows";
 import {
     getBottomRailConfig,
+    getHudConfig,
     getTradeConfig,
 } from "./uiConfig";
 import {
@@ -27,6 +28,7 @@ import {
 type OfferObject = tsg.TradeOffer & {
     container: PIXI.Container & anim.Translatable;
     layoutHeight?: number;
+    layoutScale?: number;
 };
 
 type TradeSubmitMode = "auto" | "bank" | "player";
@@ -51,7 +53,7 @@ function createTradePanelBackground(width: number, height: number) {
     const panel = new PIXI.Container();
     const base = new PIXI.Graphics();
     base.lineStyle({ color: 0x0f79c8, width: 2 });
-    base.beginFill(0xf2f0ea, 0.98);
+    base.beginFill(0xf2f0ea, 1);
     base.drawRoundedRect(0, 0, width, height, 10);
     base.endFill();
     panel.addChild(base);
@@ -461,7 +463,7 @@ function relayoutTradeOfferContainers(animate: boolean) {
         }
 
         const offerHeight = offer.layoutHeight ?? container.height;
-        const scaledHeight = offerHeight * tradeOffers.scale;
+        const scaledHeight = offerHeight * (offer.layoutScale ?? tradeOffers.scale);
         const step = Math.max(tradeOffers.laneGap, scaledHeight + 14);
         nextY += step;
     }
@@ -568,7 +570,10 @@ export function initialize() {
     possibleAskWindow.container.zIndex = 100;
     possibleAskWindow.container.visible = false;
     possibleAskWindow.clickCallback = addToCurrentAsk;
-    possibleAskWindow.setCards([0, 1, 1, 1, 1, 1, isCK_1, isCK_1, isCK_1]);
+    offerWindow.allowWildcard = true;
+    askWindow.allowWildcard = true;
+    possibleAskWindow.allowWildcard = true;
+    possibleAskWindow.setCards([1, 1, 1, 1, 1, 1, isCK_1, isCK_1, isCK_1]);
     possibleAskWindow.hideRatios();
     possibleAskWindow.noRatioStride = true;
     possibleAskWindow.interactive = true;
@@ -608,6 +613,48 @@ export function makeOffer(mode: TradeSubmitMode = "auto") {
 
 function hasAnyCards(cards: number[]) {
     return cards.some((q) => Number(q || 0) > 0);
+}
+
+function hasRealCards(cards: number[]) {
+    return cards.some((q, i) => i !== hand.TRADE_WILDCARD_SLOT && Number(q || 0) > 0);
+}
+
+function wildcardCount(cards: number[] | undefined) {
+    return Number(cards?.[hand.TRADE_WILDCARD_SLOT] || 0);
+}
+
+/** True when either side of a trade holds "?" cards */
+export function offerHasWildcard(details: { Give: number[]; Ask: number[] }) {
+    return wildcardCount(details.Give) > 0 || wildcardCount(details.Ask) > 0;
+}
+
+/**
+ * Show one "?" card at the start of the player's hand while they can trade.
+ * Clicking it puts a "?" into what they give.
+ */
+export function syncHandWildcard() {
+    const handWindow = hand.handWindow;
+    if (!handWindow || handWindow.container.destroyed) {
+        return;
+    }
+    const want =
+        !isSpectator() &&
+        !handlingSelectCardsAction &&
+        (tradeAllowed || countering)
+            ? 1
+            : 0;
+    if (handWindow.cards[hand.TRADE_WILDCARD_SLOT] !== want) {
+        handWindow.cards[hand.TRADE_WILDCARD_SLOT] = want;
+        handWindow.render();
+    }
+}
+
+/** Remove every "?" card from one side of the draft. */
+function clearWildcards(window: hand.HandWindow) {
+    const n = wildcardCount(window.cards);
+    if (n > 0) {
+        window.updateCards(hand.TRADE_WILDCARD_SLOT, -n);
+    }
 }
 
 function isDraftValidForBankTrade() {
@@ -682,6 +729,17 @@ export function addToCurrentOffer(cardType: CardType) {
         return;
     }
 
+    if (cardType === hand.TRADE_WILDCARD_SLOT) {
+        if (handlingSelectCardsAction) {
+            return;
+        }
+        // "?" may only sit on one side of a trade.
+        clearWildcards(askWindow);
+        offerWindow.updateCards(cardType, 1);
+        render();
+        return;
+    }
+
     offerWindow.updateCards(cardType, 1);
 
     if (!handlingSelectCardsAction?.NotSelfHand) {
@@ -703,6 +761,13 @@ export function addToCurrentAsk(cardType: CardType) {
         return;
     }
 
+    if (cardType === hand.TRADE_WILDCARD_SLOT) {
+        if (handlingSelectCardsAction) {
+            return;
+        }
+        clearWildcards(offerWindow);
+    }
+
     if (handlingSelectCardsAction?.Hand) {
         possibleAskWindow.updateCards(cardType, -1);
     }
@@ -718,7 +783,10 @@ export function addToCurrentAsk(cardType: CardType) {
 export function removeFromCurrentOffer(cardType: CardType) {
     offerWindow.updateCards(cardType, -1);
 
-    if (!handlingSelectCardsAction?.NotSelfHand) {
+    if (
+        cardType !== hand.TRADE_WILDCARD_SLOT &&
+        !handlingSelectCardsAction?.NotSelfHand
+    ) {
         hand.handWindow?.updateCards(cardType, 1);
     }
 
@@ -732,7 +800,7 @@ export function removeFromCurrentOffer(cardType: CardType) {
 export function removeFromCurrentAsk(cardType: CardType) {
     askWindow.updateCards(cardType, -1);
 
-    if (handlingSelectCardsAction?.Hand) {
+    if (cardType !== hand.TRADE_WILDCARD_SLOT && handlingSelectCardsAction?.Hand) {
         possibleAskWindow.updateCards(cardType, 1);
     }
 
@@ -769,6 +837,7 @@ function render() {
     if (hand.handWindow) {
         hand.handWindow.interactive = canAddToCurrentOffer();
     }
+    syncHandWildcard();
 
     if (handlingSelectCardsAction) {
         const nsh = handlingSelectCardsAction.NotSelfHand;
@@ -807,13 +876,19 @@ function render() {
     tradeActionRail.container.visible = true;
     const hasAsk = hasAnyCards(askWindow.cards);
     const hasGive = hasAnyCards(offerWindow.cards);
-    const isPlayerTradeValid = hasAsk && hasGive;
+    const draftHasWildcard =
+        wildcardCount(askWindow.cards) > 0 || wildcardCount(offerWindow.cards) > 0;
+    const isPlayerTradeValid =
+        hasAsk &&
+        hasGive &&
+        (hasRealCards(askWindow.cards) || hasRealCards(offerWindow.cards));
     const isCurrentPlayer =
         state.lastKnownGameState?.CurrentPlayerOrder === getThisPlayerOrder();
     tradeActionRail.bank.setEnabled(
         isCurrentPlayer &&
             !countering &&
             isPlayerTradeValid &&
+            !draftHasWildcard &&
             isDraftValidForBankTrade(),
     );
     tradeActionRail.player.setEnabled(isPlayerTradeValid);
@@ -877,9 +952,7 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
     const rowGap = 8;
     const countVisibleStacks = (cards: number[]) =>
         cards.reduce((count, quantity, cardType) => {
-            if (cardType === 0) {
-                return count;
-            }
+
             return quantity > 0 ? count + 1 : count;
         }, 0);
     const maxStacks = Math.max(
@@ -1011,6 +1084,8 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
     );
     liveAskWindow.cardWidth = tradeOffers.cardWidth;
     liveGiveWindow.cardWidth = tradeOffers.cardWidth;
+    liveAskWindow.allowWildcard = true;
+    liveGiveWindow.allowWildcard = true;
     decorateLiveOfferWindow(liveAskWindow);
     decorateLiveOfferWindow(liveGiveWindow);
     liveAskWindow.container.x = contentX;
@@ -1154,8 +1229,13 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
                     const giveI = Math.min(give[i], hand.handWindow!.cards[i]);
                     offerWindow.updateCards(i, giveI);
                     hand.handWindow!.updateCards(i, -giveI);
-                    askWindow.setCards(ask);
                 }
+                // Keep "?" cards so the player can see what to fill in.
+                offerWindow.updateCards(
+                    hand.TRADE_WILDCARD_SLOT,
+                    wildcardCount(give),
+                );
+                askWindow.setCards(ask);
                 countering = true;
                 render();
             },
@@ -1169,12 +1249,15 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
             () => getCommandHub().rejectTradeOffer(offer.Id),
             "Decline this offer",
         );
+        const hasWildcard = offerHasWildcard(offer.Details);
         addActionButton(
             buttons.ButtonType.Yes,
             acceptX,
-            haveEnoughCardsToAccept(),
+            !hasWildcard && haveEnoughCardsToAccept(),
             () => getCommandHub().acceptTradeOffer(offer.Id),
-            "Accept this offer",
+            hasWildcard
+                ? "This offer has ? cards. Use the pencil to fill them in and send a counter-offer."
+                : "Accept this offer",
         );
     } else if (!isSpectator() && isOutgoingOffer) {
         const statusPlayers: number[] = [];
@@ -1235,11 +1318,19 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
     }
 
     // Get position of container before putting in respond window
-    offerContainer.x = canvas.getWidth() - tradeOffers.laneRightOffset;
-    offerContainer.zIndex = 1500;
-    offerContainer.scale.set(tradeOffers.scale);
-    offerContainer.pivot.x = offerContainer.width + 100;
+    // Offers stack in the right rail over the game log, right-aligned to the
+    // screen edge, so they never cover the board. Wide offers are scaled down.
+    const hudConfig = getHudConfig();
+    const maxOfferWidth = hudConfig.rightRail.width + 40;
+    const offerScale = Math.min(tradeOffers.scale, maxOfferWidth / panelWidth);
+    // Above the game log (1600) and below the chat window (2000).
+    offerContainer.zIndex = 1700;
+    offerContainer.scale.set(offerScale);
+    offerContainer.pivot.x = 0;
+    offerContainer.x =
+        canvas.getWidth() - hudConfig.padding - panelWidth * offerScale;
     offerObject.layoutHeight = panelHeight;
+    offerObject.layoutScale = offerScale;
     relayoutTradeOfferContainers(false);
 
     // Request animation
@@ -1265,7 +1356,10 @@ export function closeTradeOffer() {
     handlingSelectCardsAction = undefined;
     hand.handWindow?.setClickableCardTypes();
     possibleAskWindow?.setClickableCardTypes();
-    possibleAskWindow?.setCards([0, 1, 1, 1, 1, 1, isCK_1, isCK_1, isCK_1]);
+    if (possibleAskWindow) {
+        possibleAskWindow.allowWildcard = true;
+    }
+    possibleAskWindow?.setCards([1, 1, 1, 1, 1, 1, isCK_1, isCK_1, isCK_1]);
     possibleAskWindow?.setDevelopmentCards(new Array(31).fill(0));
     possibleAskWindow?.hideRatios();
     possibleAskWindow?.render();
@@ -1290,6 +1384,10 @@ export function handleSelectCardsAction(action: tsg.PlayerAction) {
     clearOfferEditor();
     handlingSelectCardsAction = action.Data;
     offerWindow?.hideRatios();
+    // No "?" cards while choosing cards for a rule (discard, monopoly...).
+    possibleAskWindow.allowWildcard = false;
+    possibleAskWindow.cards[hand.TRADE_WILDCARD_SLOT] = 0;
+    syncHandWildcard();
 
     if (handlingSelectCardsAction?.NotSelfHand) {
         possibleAskWindow.setClickableCardTypes(
@@ -1344,4 +1442,19 @@ export function updateTradeRatios(ratios: number[]) {
     possibleAskWindow?.setRatios(ratios);
     offerWindow?.setRatios(ratios);
     render();
+}
+
+// Local development only: lets a browser test show trade offers and open the
+// trade editor without playing up to a trading turn.
+if (
+    typeof window !== "undefined" &&
+    process.env.NEXT_PUBLIC_ENVIRONMENT === "local"
+) {
+    (window as any).__sakuraTradeDebug = {
+        showTradeOffer: (raw: any) => showTradeOffer(new tsg.TradeOffer(raw)),
+        setTradeAllowed,
+        addToCurrentOffer,
+        addToCurrentAsk,
+        getThisPlayerOrder,
+    };
 }

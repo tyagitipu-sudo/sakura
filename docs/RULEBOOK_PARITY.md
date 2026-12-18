@@ -24,6 +24,15 @@ Entry format:
 - `Evidence`: code path and/or tests
 - `Next action`: optional follow-up
 
+## House Features
+
+- `Area`: Trading with "?" cards
+- `Mode`: Base / Cities and Knights / Seafarers
+- `Rulebook`: Base rules, Trade (domestic trade)
+- `Repo status`: intentional deviation (addition)
+- `Notes`: offers may name "?" cards on one side; they cannot be accepted directly and are answered with counter-offers of real cards. Completed trades always move real cards only, so the rulebook trade itself is unchanged.
+- `Evidence`: `game/actions.go`, `game/trade_wildcard_test.go`
+
 ## Current Snapshot (Initial)
 
 ### Seafarers

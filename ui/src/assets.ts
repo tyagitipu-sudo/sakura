@@ -563,6 +563,7 @@ import cards5 from "../assets/runtime/base/cards/decks/ore.svg";
 import cards6 from "../assets/runtime/cities-knights/cards/decks/commodity-paper.svg";
 import cards7 from "../assets/runtime/cities-knights/cards/decks/commodity-cloth.svg";
 import cards8 from "../assets/runtime/cities-knights/cards/decks/commodity-coin.svg";
+import cardsTradeAny from "../assets/runtime/base/cards/decks/trade-any.svg";
 import cards101 from "../assets/runtime/base/cards/decks/knight.svg";
 import cards102 from "../assets/runtime/base/cards/decks/victory-point-card.svg";
 import cards103 from "../assets/runtime/base/cards/decks/road-building.svg";
@@ -620,6 +621,8 @@ export const cards: { [key: number]: AssetImage } = {
     6: cards6,
     7: cards7,
     8: cards8,
+    // "?" card used in trade offers (any card / open to suggestions)
+    300: cardsTradeAny,
     101: cards101,
     102: cards102,
     103: cards103,

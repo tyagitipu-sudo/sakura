@@ -89,6 +89,8 @@ export function relayout() {
         );
         handWindowWidth = expectedHandWidth;
         handWindow.clickCallback = cardClick;
+        handWindow.allowWildcard = true;
+        handWindow.showWildcardCount = false;
         handWindow.container.visible = isVisible;
         handWindow.setDevelopmentCards(prevDevCards);
         for (let i = 0; i < prevDevUsable.length; i++) {
@@ -179,6 +181,11 @@ export function getCardTexture(
 }
 
 /** Class to display a hand of cards in a window */
+/** Index in a trade's card array that holds "?" cards */
+export const TRADE_WILDCARD_SLOT = 0;
+/** Texture key in assets.cards for the "?" card */
+export const TRADE_WILDCARD_TEXTURE = 300;
+
 export class HandWindow {
     private _interactive: boolean = false;
     public readonly cards: number[] = new Array(9).fill(0);
@@ -199,6 +206,10 @@ export class HandWindow {
     private ratios: number[] = new Array(9).fill(0);
     private showingRatios: boolean = false;
     public noRatioStride = false;
+    /** Render slot 0 of `cards` as "?" trade cards */
+    public allowWildcard = false;
+    /** Show the count badge on "?" cards (off in the player's own hand) */
+    public showWildcardCount = true;
     public contentInsetLeft = 10;
 
     /** Callback when a card is clicked */
@@ -307,7 +318,11 @@ export class HandWindow {
                 cardSprite.interactive = this._interactive;
                 cardSprite.cursor = "pointer";
                 cardSprite.visible = false;
-                getCardTexture(ct, cardSprite, this.cardWidth);
+                getCardTexture(
+                    ct === TRADE_WILDCARD_SLOT ? TRADE_WILDCARD_TEXTURE : ct,
+                    cardSprite,
+                    this.cardWidth,
+                );
                 cardSprite.on("pointerdown", (event) => {
                     event?.stopPropagation();
                     if (this.clickableCardTypes[ct] || ct >= 100) {
@@ -316,8 +331,19 @@ export class HandWindow {
                 });
                 this.cardSprites[ct].push(cardSprite);
 
+                if (ct === TRADE_WILDCARD_SLOT) {
+                    new windows.TooltipHandler(
+                        cardSprite,
+                        "? card: an open slot in a trade. Other players fill it in with a counter-offer.",
+                    );
+                }
+
                 // Card count
-                if (this.hasCounts && ct < 100) {
+                if (
+                    this.hasCounts &&
+                    ct < 100 &&
+                    (ct !== TRADE_WILDCARD_SLOT || this.showWildcardCount)
+                ) {
                     const btn = buttons.getCountSprite(19, 20, 13);
                     btn.sprite.anchor.x = 1;
                     btn.sprite.x = this.cardWidth;
@@ -443,7 +469,7 @@ export class HandWindow {
             dx += (44 * this.cardWidth) / 48;
         };
 
-        for (let c = 1; c < this.cards.length; c++) {
+        for (let c = this.allowWildcard ? 0 : 1; c < this.cards.length; c++) {
             renderCardType(c, this.cards[c]);
         }
 
@@ -630,6 +656,8 @@ export function renderPlayerHand(secret: tsg.PlayerSecretState) {
             WINDOW_WIDTH,
             WINDOW_HEIGHT,
         );
+        handWindow.allowWildcard = true;
+        handWindow.showWildcardCount = false;
         handWindowWidth = WINDOW_WIDTH;
         const handPos = computeHandPosition({
             canvasHeight: canvas.getHeight(),
@@ -662,6 +690,7 @@ export function renderPlayerHand(secret: tsg.PlayerSecretState) {
         // Resource cards
         handWindow?.setCards(JSON.parse(JSON.stringify(currentCards)));
     }
+    trade.syncHandWildcard();
 
     handWindow.render();
 
@@ -704,6 +733,7 @@ export function renderPlayerHand(secret: tsg.PlayerSecretState) {
 export function resetWindow() {
     canvas.app.markDirty();
     handWindow?.setCards(currentCards);
+    trade.syncHandWildcard();
     if (devConfirmationWindow) devConfirmationWindow.visible = false;
 }
 

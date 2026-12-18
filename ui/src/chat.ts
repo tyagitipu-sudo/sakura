@@ -25,6 +25,8 @@ let scrollOffset = 0;
 let chatLane: PIXI.Container;
 let unreadDot: PIXI.Graphics;
 const messages: Message[] = [];
+const CHAT_HEADER_HEIGHT = 30;
+const CHAT_TITLE_NAME = "chat-title";
 let syncInputLayout: (() => void) | null = null;
 
 function toCssHex(color: number) {
@@ -66,8 +68,16 @@ export function initialize() {
     windowSprite = createDockPanel({
         width: chatConfig.windowWidth,
         height: chatConfig.windowHeight,
-        headerHeight: 30,
+        headerHeight: CHAT_HEADER_HEIGHT,
     });
+    // Solid backing so the game log underneath does not show through.
+    {
+        const backing = new PIXI.Graphics();
+        backing.beginFill(getBottomDockConfig().panel.fill, 1);
+        backing.drawRoundedRect(2, 2, chatConfig.windowWidth - 4, chatConfig.windowHeight - 4, 10);
+        backing.endFill();
+        windowSprite.addChildAt(backing, 0);
+    }
     windowSprite.pivot.x = chatConfig.windowWidth;
     windowSprite.pivot.y = chatConfig.windowHeight;
     const chatWindowPos = computeChatWindowPosition({
@@ -81,6 +91,20 @@ export function initialize() {
     windowSprite.sortableChildren = true;
     canvas.app.stage.addChild(windowSprite);
 
+    // Title in the header strip, so the header does not read as an empty box.
+    {
+        const title = new PIXI.Text(
+            "Chat",
+            createPanelTitleTextStyle({ fontSize: 14 }),
+        );
+        title.name = CHAT_TITLE_NAME;
+        title.anchor.set(0, 0.5);
+        title.x = 14;
+        title.y = 4 + CHAT_HEADER_HEIGHT / 2;
+        title.zIndex = 30;
+        windowSprite.addChild(title);
+    }
+
     renderMessages();
 
     // HTML input box
@@ -88,7 +112,14 @@ export function initialize() {
     inputBox.disabled = ws.isSpectator();
     inputBox.type = "text";
     inputBox.className = "chat-input";
+    inputBox.placeholder = "Type a message and press Enter";
+    inputBox.maxLength = 300;
+    inputBox.autocomplete = "off";
     inputBox.style.position = "absolute";
+    inputBox.style.boxSizing = "border-box";
+    inputBox.style.outline = "none";
+    inputBox.style.margin = "0";
+    inputBox.style.zIndex = "20";
     inputBox.style.backgroundColor = toCssHex(getBottomDockConfig().panel.fill);
     inputBox.style.color = toCssHex(getBottomDockConfig().panel.bodyText);
     inputBox.style.fontFamily = getBottomDockConfig().panel.fontFamily;
@@ -104,7 +135,8 @@ export function initialize() {
         inputBox.style.top = `${inputFrame.y * ratio}px`;
         inputBox.style.bottom = "auto";
         inputBox.style.right = "auto";
-        inputBox.style.fontSize = `${0.9 * ratio}em`;
+        inputBox.style.fontSize = `${14 * ratio}px`;
+        inputBox.style.lineHeight = `${(inputFrame.height - 4) * ratio}px`;
         inputBox.style.padding = `0 ${getChatConfig().inputHorizontalPadding * ratio}px`;
         inputBox.style.borderRadius = `${4 * ratio}px`;
         inputBox.style.border = `${getChatConfig().inputBorderWidth * ratio}px solid ${toCssHex(panel.headerBorder)}`;
@@ -259,12 +291,13 @@ function renderMessages() {
     });
 
     [...windowSprite.children].forEach((c: any) => {
-        if (c instanceof PIXI.Text) {
+        if (c instanceof PIXI.Text && c.name !== CHAT_TITLE_NAME) {
             c.destroy();
         }
     });
 
-    const windowHeight = windowSprite.getBounds().height;
+    const windowHeight = getChatConfig().windowHeight;
+    const messageBottomInset = getChatConfig().inputHeight + 14;
 
     let cheight = 0;
     const renderInner = () => {
@@ -286,12 +319,12 @@ function renderMessages() {
 
                 const text = new PIXI.Text(measure.lines[j], newStyle);
                 text.x = 10;
-                text.y = windowHeight - 38 - cheight;
+                text.y = windowHeight - messageBottomInset - cheight;
                 text.pivot.y = measure.lineHeight;
                 text.zIndex = 20;
 
                 cheight += measure.lineHeight;
-                if (cheight > windowHeight - 38) {
+                if (cheight > windowHeight - messageBottomInset - CHAT_HEADER_HEIGHT - 10) {
                     return;
                 }
                 windowSprite.addChild(text);
@@ -320,6 +353,9 @@ function setVisible(visible: boolean) {
         unreadDot.visible = false;
     }
     inputBox.style.display = visible ? "block" : "none";
+    if (visible && !inputBox.disabled) {
+        window.setTimeout(() => inputBox.focus(), 0);
+    }
     renderMessages();
     canvas.app.markDirty();
 }

@@ -350,6 +350,27 @@ func (ai *AI) tickPlayer(p *entities.Player) bool {
 	// Accept and reject trade offers
 	if ai.g.CurrentPlayer != p {
 		for _, o := range ai.g.CurrentOffers {
+			if o.Acceptances[p.Order] == 0 && o.Details.HasWildcard() {
+				// "?" offers cannot be accepted. Answer the current player's
+				// open request with a counter-offer if it looks good.
+				if o.CreatedBy == o.CurrentPlayer {
+					if filled := ai.fillWildcardOffer(p, o.Details); filled != nil {
+						candidate := &entities.TradeOffer{
+							CreatedBy:     o.CreatedBy,
+							CurrentPlayer: o.CurrentPlayer,
+							Details:       filled,
+						}
+						if offerScore(candidate) > 0 {
+							counter := &entities.TradeOfferDetails{Give: filled.Ask, Ask: filled.Give}
+							if _, err := ai.g.CreateOffer(p, counter, "player"); err != nil {
+								log.Println("Bot counter-offer failed:", err)
+							}
+						}
+					}
+				}
+				ai.g.RejectOffer(o.Id, p)
+				continue
+			}
 			if o.Acceptances[p.Order] == 0 {
 				if offerScore(o) > 0 {
 					ai.g.AcceptOffer(o.Id, p)
@@ -743,4 +764,53 @@ func (ai *AI) Reset() {
 	ai.robberOnMe = 0
 	ai.barbarianBad = 0
 	ai.failedDev = make(map[entities.DevelopmentCardType]bool)
+}
+
+// fillWildcardOffer replaces the "?" cards of an offer (seen from the current
+// player's side) with real resource cards chosen by bot p. It returns nil when
+// the bot has nothing sensible to put in.
+func (ai *AI) fillWildcardOffer(p *entities.Player, details *entities.TradeOfferDetails) *entities.TradeOfferDetails {
+	filled := *details
+	wildAsk := details.Ask[entities.TradeWildcardSlot]
+	wildGive := details.Give[entities.TradeWildcardSlot]
+	filled.Ask[entities.TradeWildcardSlot] = 0
+	filled.Give[entities.TradeWildcardSlot] = 0
+
+	best := entities.CardType(0)
+	if wildAsk > 0 {
+		// The bot gives: pick its most plentiful resource the offer does not already move.
+		bestQty := int16(-1)
+		for ct := entities.CardTypeWood; ct <= entities.CardTypeOre; ct++ {
+			deck := p.CurrentHand.GetCardDeck(ct)
+			if deck == nil || details.Give[ct] > 0 || deck.Quantity < int16(wildAsk+details.Ask[ct]) {
+				continue
+			}
+			if deck.Quantity > bestQty {
+				best, bestQty = ct, deck.Quantity
+			}
+		}
+		if best == 0 {
+			return nil
+		}
+		filled.Ask[best] += wildAsk
+	} else if wildGive > 0 {
+		// The bot receives: ask for the resource it holds the fewest of.
+		bestQty := int16(1 << 14)
+		for ct := entities.CardTypeWood; ct <= entities.CardTypeOre; ct++ {
+			deck := p.CurrentHand.GetCardDeck(ct)
+			if deck == nil || details.Ask[ct] > 0 {
+				continue
+			}
+			if deck.Quantity < bestQty {
+				best, bestQty = ct, deck.Quantity
+			}
+		}
+		if best == 0 {
+			return nil
+		}
+		filled.Give[best] += wildGive
+	} else {
+		return nil
+	}
+	return &filled
 }

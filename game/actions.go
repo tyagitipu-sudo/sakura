@@ -1559,12 +1559,27 @@ func (g *Game) CreateOffer(player *entities.Player, offerDetails *entities.Trade
 		return nil, err
 	}
 
+	for i := range offerDetails.Give {
+		if offerDetails.Give[i] < 0 || offerDetails.Ask[i] < 0 {
+			return nil, errors.New("card counts cannot be negative")
+		}
+	}
+
+	wildGive := offerDetails.Give[entities.TradeWildcardSlot]
+	wildAsk := offerDetails.Ask[entities.TradeWildcardSlot]
+	if wildGive > 0 && wildAsk > 0 {
+		return nil, errors.New("only one side of a trade can have ? cards")
+	}
+
 	giveSum, askSum := 0, 0
 	for i, val := range offerDetails.Give {
 		if val <= 0 {
 			continue
 		}
 		giveSum += int(val)
+		if i == entities.TradeWildcardSlot {
+			continue
+		}
 
 		if offerDetails.Ask[i] > 0 {
 			return nil, errors.New("cannot give and take the same resource")
@@ -1595,6 +1610,14 @@ func (g *Game) CreateOffer(player *entities.Player, offerDetails *entities.Trade
 		return nil, errors.New("cannot ask for nothing")
 	}
 
+	if giveSum-wildGive <= 0 && askSum-wildAsk <= 0 {
+		return nil, errors.New("put at least one real card in the trade")
+	}
+
+	if offerDetails.HasWildcard() && tradeMode == "bank" {
+		return nil, errors.New("the bank does not take ? cards")
+	}
+
 	g.OfferCounter++
 	offerId := g.OfferCounter
 
@@ -1608,6 +1631,9 @@ func (g *Game) CreateOffer(player *entities.Player, offerDetails *entities.Trade
 			player.SendAction(&entities.PlayerAction{Type: entities.PlayerActionTypeSelectCardsDone})
 			return nil, g.TradeWithBank(player, offerDetails)
 		case "auto", "":
+			if offerDetails.HasWildcard() {
+				break
+			}
 			if err := g.CanTradeWithBank(player, offerDetails); err == nil {
 				player.SendAction(&entities.PlayerAction{Type: entities.PlayerActionTypeSelectCardsDone})
 				return nil, g.TradeWithBank(player, offerDetails)
@@ -1686,6 +1712,10 @@ func (g *Game) AcceptOffer(offerId int, player *entities.Player) error {
 		return nil
 	}
 
+	if offer.Details.HasWildcard() {
+		return errors.New("replace the ? cards with real cards in a counter-offer")
+	}
+
 	for i, q := range offer.Details.Ask {
 		deck := player.CurrentHand.GetCardDeck(entities.CardType(i))
 		if q > 0 && (deck == nil || int(deck.Quantity) < q) {
@@ -1756,6 +1786,10 @@ func (g *Game) CloseOffer(offerId int, player *entities.Player, acceptingPlayerO
 
 	if offer.Acceptances[acceptingPlayerOrder] != 1 {
 		return errors.New("cannot close an offer not accepted by the other party")
+	}
+
+	if offer.Details.HasWildcard() {
+		return errors.New("an offer with ? cards cannot be completed")
 	}
 
 	err := g.CanTradeBetweenPlayers(g.Players[acceptingPlayerOrder], offer.Details)

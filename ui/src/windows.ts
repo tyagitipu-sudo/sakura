@@ -236,8 +236,13 @@ export class TooltipHandler {
             this.hide();
         });
 
+        // The target can disappear while hovered (e.g. a trade offer closes
+        // after it is accepted); take the tooltip down with it.
         target.on("removed", () => {
-            window.clearTimeout(this.timer);
+            this.hide();
+        });
+        target.on("destroyed", () => {
+            this.hide();
         });
 
         return this;
@@ -256,9 +261,11 @@ export class TooltipHandler {
      * Hide the tooltip if shown
      */
     public hide() {
-        this.window?.destroy({ children: true });
+        if (this.window && !this.window.destroyed) {
+            this.window.destroy({ children: true });
+        }
         this.window = undefined;
-        canvas.app.markDirty();
+        canvas.app?.markDirty?.();
         window.clearTimeout(this.timer);
         return this;
     }

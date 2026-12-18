@@ -30,13 +30,22 @@ const credits: Credit[] = [
             "Resource icons on the terrain tiles and resource cards (wood, brick, wool, wheat, ore).",
     },
     {
-        name: "SFX Kit",
-        author: "Wyzowl (packaged as @fastmotion/sfx)",
+        name: "earshot",
+        author: "Leon Lin (packaged as @storytype/sounds-earshot)",
+        license: "MIT",
+        licenseUrl: "https://opensource.org/license/mit",
+        url: "https://github.com/Leonxlnx/earshot",
+        usedFor:
+            "All sound effects: dice, your turn, chat, trade offers and trades, building, cards, robber, game over and win.",
+    },
+    {
+        name: "Recordings behind the sound effects",
+        author: "BigSoundBank, Kenney, Mrguff, BlueSiren, OZØNA, SoundsExciting, misjoc, qubodup, paulfabb and Denys (via Freesound and their own sites)",
         license: "CC0 1.0",
         licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-        url: "https://github.com/wyzowl/sfx-kit",
+        url: "https://bigsoundbank.com",
         usedFor:
-            "All sound effects: dice (mixed from wood and plastic taps), your turn, chat, building, cards, trades, robber, game over and win.",
+            "earshot renders each effect from these public-domain recordings, for example the dice from BigSoundBank's \"Two dice on wooden table\".",
     },
     {
         name: "game-icons.net",

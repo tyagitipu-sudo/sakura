@@ -143,11 +143,24 @@ type (
 		Destroyed     bool               `msgpack:"y"`
 	}
 
+	// TradeOfferDetails lists card counts by CardType. Slot 0 (no card type)
+	// holds "?" cards: an open request that asks the other players to name
+	// what they would trade. An offer with "?" cards cannot be accepted as it
+	// is; another player answers it with a counter-offer of real cards.
 	TradeOfferDetails struct {
 		Give [9]int `msgpack:"g"`
 		Ask  [9]int `msgpack:"a"`
 	}
 )
+
+// TradeWildcardSlot is the index in TradeOfferDetails.Give/Ask that holds the
+// number of "?" cards.
+const TradeWildcardSlot = 0
+
+// HasWildcard reports whether either side of the trade has "?" cards.
+func (d *TradeOfferDetails) HasWildcard() bool {
+	return d != nil && (d.Give[TradeWildcardSlot] > 0 || d.Ask[TradeWildcardSlot] > 0)
+}
 
 // PlayerColors is the palette players can pick from in the lobby. Every
 // colour has matching piece art in the UI (see ui/utils/index.ts).

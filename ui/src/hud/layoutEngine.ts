@@ -248,9 +248,9 @@ export function buildHUDLayout(context: HUDLayoutContext): HUDLayoutResult {
         chat.windowHeight,
     );
     const chatInputFrame = makeFrame(
-        chatWindowFrame.x + 5,
-        chatWindowFrame.y + chat.windowHeight - chat.inputHeight - 6,
-        chat.windowWidth - 10,
+        chatWindowFrame.x + 8,
+        chatWindowFrame.y + chat.windowHeight - chat.inputHeight - 8,
+        chat.windowWidth - 16,
         chat.inputHeight,
     );
 
