@@ -75,6 +75,8 @@ function getDefaultVictoryPointsForSettings(
                 return 14;
             case "Seafarers - The Four Islands":
                 return 13;
+            case "Seafarers - The Fog Islands":
+                return 12;
             case "Seafarers - Through the Desert":
                 return 14;
             default:
