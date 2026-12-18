@@ -54,18 +54,18 @@ function placeIcon(set, name, x, y, size, extraAttrs = "") {
 const TILE_WIDTH = 345; // regular pointy hex, 0.35 scale in board.ts gives ~121px
 const TILE_HEIGHT = 398;
 const tiles = {
-    // Forest is darkened and pasture is a light, tree-less meadow with sheep
+    // Forest is dark green and pasture is a light green, tree-less meadow with sheep
     // so the two green terrains are easy to tell apart at a glance.
     wood: {
         frame: "tile12", // grass_12, forest
         icon: "wood",
-        tint: { a: [0.62, 0.66, 0.6], b: [0, 0, 0] },
+        tint: { a: [0.42, 0.52, 0.45], b: [0, 0, 0] },
     },
     brick: { frame: "tile77", icon: "brick" }, // mars_18, hills
     wool: {
         frame: "tile5", // grass_05, open pasture
         icon: "ewe",
-        tint: { a: [0.5, 0.5, 0.5], b: [158, 130, 52] },
+        tint: { a: [0.35, 0.4, 0.35], b: [160, 175, 120] },
         decor: [
             { icon: "ewe", x: 46, y: 214, size: 54 },
             { icon: "ewe", x: 246, y: 226, size: 50 },
