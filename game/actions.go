@@ -1327,6 +1327,13 @@ func (g *Game) EndTurn(player *entities.Player) error {
 
 	g.ai.Reset()
 
+	// A player can reach the victory target outside their own turn (for
+	// example in a Special Build Phase, where winning is not allowed). They
+	// win as soon as their own turn begins.
+	if !g.SpecialBuildPhase {
+		g.CheckForVictory()
+	}
+
 	return nil
 }
 

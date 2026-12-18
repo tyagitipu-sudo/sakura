@@ -138,3 +138,35 @@ func TestBotUsesSpecialBuildPhaseWithoutTrading(t *testing.T) {
 		t.Fatalf("bot should have bought a development card, has %d", bot.CurrentHand.GetDevelopmentCardCount())
 	}
 }
+
+func TestVictoryReachedInSpecialBuildCountsOnOwnTurn(t *testing.T) {
+	g := buildBaseGameForPlayers(t, 5)
+	startPlayPhase(g)
+	p := g.Players[1]
+	giveDevCardCost(p)
+
+	if err := g.EndTurn(g.Players[0]); err != nil {
+		t.Fatalf("end turn: %v", err)
+	}
+	if !g.SpecialBuildPhase || g.CurrentPlayer != p {
+		t.Fatalf("expected special build for player 1")
+	}
+
+	// Player 1 reaches the target during the Special Build Phase.
+	vp := p.CurrentHand.GetDevelopmentCardDeck(entities.DevelopmentCardVictoryPoint)
+	vp.Quantity = int16(g.getScenarioVictoryTarget())
+	g.CheckForVictory()
+	if g.GameOver {
+		t.Fatal("must not win during the special build phase")
+	}
+
+	if err := g.EndTurn(p); err != nil {
+		t.Fatalf("pass: %v", err)
+	}
+	if g.CurrentPlayer != p || g.SpecialBuildPhase {
+		t.Fatalf("expected player 1's own turn, got current=%d phase=%v", g.CurrentPlayer.Order, g.SpecialBuildPhase)
+	}
+	if !g.GameOver {
+		t.Fatal("player 1 should win as their own turn begins")
+	}
+}
