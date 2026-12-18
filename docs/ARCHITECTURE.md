@@ -103,7 +103,7 @@ Messages are msgpack-encoded and parsed by `ui/src/sock.ts` types + adapter laye
 Game command `pg` toggles manual pause/resume (server-authoritative).
 Game command `rm` (only after the game ended) asks for a rematch: the server creates one new lobby (`server/rematch.go`) with the same settings, the number of players that just played as Max Players, and the same number of bots queued to join once the first player (host) opens it. Every human client gets a `rematch` message with `{id, by}`; the requester is sent straight there and the others get a "Join rematch" button on the end-of-game screen.
 Lobby command `sc` with `color` sets the player's colour; the server rejects colours that are not in `entities.PlayerColors` or are already taken.
-Trade create-offer messages can optionally include a trade mode hint (`trm`): `auto` (legacy behavior), `bank` (force bank validation/execution), or `player` (force co-player offer flow). Card arrays in offers have 9 slots indexed by card type; slot 0 (no card type) carries "?" cards, an open request that other players fill in with a counter-offer (see `docs/GAME_RULES_SPEC.md`).
+Trade create-offer messages can optionally include a trade mode hint (`trm`): `auto` (legacy behavior), `bank` (force bank validation/execution), or `player` (force co-player offer flow).
 
 Inbound game messages are handled by `ui/src/store/gameRuntime.ts` (with Pixi rendering side-effects). `ui/src/ws.ts` is now a compatibility module for command hub/player context ownership.
 
@@ -235,12 +235,6 @@ Timer phase bumps happen through helper methods in:
   1. DB map (`store.GetMap(name)`)
   2. Built-in map fallback (`maps.GetMapByName(name)`)
   3. Fallback to `Base`
-
-## Table mode (`/table`)
-
-`ui/pages/table.tsx` (a thin wrapper around `ui/components/table/TableApp.tsx`) is a client-only page that does not talk to the backend, websockets or MongoDB. Its state (`TableState` in `ui/src/table/model.ts`) is saved to `localStorage` under `sakura.table.state.v1`. A second window opened as `/table?view=projector` reads the same key and follows changes through the browser `storage` event, so both windows must be on the same browser and computer. View settings (zoom, rotation, overlays) are stored per window under `sakura.table.view.v1.main` / `.projector`.
-
-The same component is also built into one offline HTML file (`table-standalone/catan-table.html`, entry `ui/src/table/standalone.tsx`) for running on a Raspberry Pi without a server; there the storage belongs to the `file://` page. See `TABLE_MODE_PI.md`.
 
 ## Data Model (MongoDB collections)
 

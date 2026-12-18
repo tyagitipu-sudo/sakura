@@ -2,16 +2,16 @@
 # Sets up a Raspberry Pi (Raspberry Pi OS with desktop) to run table mode on
 # its own, with no PC: the board opens full screen in Chromium at login.
 #
-#   bash install-table-kiosk.sh                  # download the latest board file
-#   bash install-table-kiosk.sh /path/catan-table.html   # use a copy, e.g. from a USB stick
-#   bash install-table-kiosk.sh --no-autostart   # install, but don't start at login
-#   bash install-table-kiosk.sh --uninstall      # remove the autostart entry
+#   bash install-kiosk.sh                  # download the latest board file
+#   bash install-kiosk.sh /path/catan-table.html   # use a copy, e.g. from a USB stick
+#   bash install-kiosk.sh --no-autostart   # install, but don't start at login
+#   bash install-kiosk.sh --uninstall      # remove the autostart entry
 #
 # Re-run it any time to update the board file. It needs internet only to
 # download; after that the game runs offline.
 set -euo pipefail
 
-URL="https://raw.githubusercontent.com/tyagitipu-sudo/sakura/master/table-standalone/catan-table.html"
+URL="https://raw.githubusercontent.com/tyagitipu-sudo/sakura/master/table-mode/dist/catan-table.html"
 DIR="$HOME/catan-table"
 HTML="$DIR/catan-table.html"
 LAUNCHER="$DIR/start.sh"

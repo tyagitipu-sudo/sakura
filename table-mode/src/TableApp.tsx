@@ -1,11 +1,11 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import tileDesert from "../../assets/runtime/base/board/textures/tile-desert.png";
-import tileWood from "../../assets/runtime/base/board/textures/tile-wood.png";
-import tileBrick from "../../assets/runtime/base/board/textures/tile-brick.png";
-import tileWool from "../../assets/runtime/base/board/textures/tile-wool.png";
-import tileWheat from "../../assets/runtime/base/board/textures/tile-wheat.png";
-import tileOre from "../../assets/runtime/base/board/textures/tile-ore.png";
+import tileDesert from "../assets/tiles/tile-desert.png";
+import tileWood from "../assets/tiles/tile-wood.png";
+import tileBrick from "../assets/tiles/tile-brick.png";
+import tileWool from "../assets/tiles/tile-wool.png";
+import tileWheat from "../assets/tiles/tile-wheat.png";
+import tileOre from "../assets/tiles/tile-ore.png";
 
 import {
     HEX_SIZE,
@@ -37,7 +37,7 @@ import {
     type TablePlayer,
     type TableState,
     type Terrain,
-} from "../../src/table/model";
+} from "./model";
 
 const STATE_KEY = "sakura.table.state.v1";
 const VIEW_KEY = "sakura.table.view.v1";
@@ -45,10 +45,7 @@ const HIGHLIGHT_MS = 12000;
 const ROLL_ANIM_MS = 700;
 const IDLE_HIDE_MS = 3000;
 
-type ImageImport = string | { src: string };
-const imgSrc = (i: ImageImport) => (typeof i === "string" ? i : i.src);
-
-const TILE_IMG: Record<Terrain, ImageImport> = {
+const TILE_IMG: Record<Terrain, string> = {
     desert: tileDesert,
     wood: tileWood,
     brick: tileBrick,
@@ -245,7 +242,7 @@ const BoardSvg = memo(function BoardSvg({ state, view, highlight, dimOthers, mod
                             style={{ cursor: hexClickable ? "pointer" : undefined }}
                         >
                             <image
-                                href={imgSrc(TILE_IMG[h.terrain])}
+                                href={TILE_IMG[h.terrain]}
                                 x={h.x - HEX_WIDTH / 2}
                                 y={h.y - HEX_SIZE}
                                 width={HEX_WIDTH}
@@ -461,6 +458,10 @@ function SetupScreen({ onStart, onCancel }: { onStart: (p: TablePlayer[], size: 
                         </button>
                     )}
                 </div>
+                <p className="text-xs opacity-50 mt-6">
+                    Terrain tiles: Kenney Hexagon Pack (CC0). Resource icons: Twemoji by Twitter, Inc. and
+                    contributors (CC BY 4.0). Sounds: earshot by Leon Lin (MIT).
+                </p>
             </div>
         </div>
     );

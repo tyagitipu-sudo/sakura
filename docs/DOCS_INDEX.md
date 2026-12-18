@@ -17,7 +17,7 @@ This folder contains the canonical docs for running and understanding SAKURA loc
 - [Seafarers MVP](./SEAFARERS_MVP.md): implemented Seafarers scope, rules, and validation notes.
 - [Seafarers Parity Checklist](./SEAFARERS_PARITY_CHECKLIST.md): scenario-by-scenario completion status and rollout plan.
 - [UI Migration Checklist](./UI_MIGRATION_CHECKLIST.md): architecture migration status + parity checklist.
-- [Table Mode on a Raspberry Pi](./TABLE_MODE_PI.md): offline projector board on a Pi, no PC.
+- [Table Mode](../table-mode/README.md): separate offline projector board for in-person games (not part of the online game).
 - [Troubleshooting](./TROUBLESHOOTING.md): common local setup and runtime issues.
 
 ## Recommended Reading Order
