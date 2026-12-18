@@ -236,6 +236,10 @@ Timer phase bumps happen through helper methods in:
   2. Built-in map fallback (`maps.GetMapByName(name)`)
   3. Fallback to `Base`
 
+## Table mode (`/table`)
+
+`ui/pages/table.tsx` is a client-only page that does not talk to the backend, websockets or MongoDB. Its state (`TableState` in `ui/src/table/model.ts`) is saved to `localStorage` under `sakura.table.state.v1`. A second window opened as `/table?view=projector` reads the same key and follows changes through the browser `storage` event, so both windows must be on the same browser and computer. View settings (zoom, rotation, overlays) are stored per window under `sakura.table.view.v1.main` / `.projector`.
+
 ## Data Model (MongoDB collections)
 
 Created/used through `mango/creator.go`, `mango/registry.go`, and `ui/utils/mango.ts`:

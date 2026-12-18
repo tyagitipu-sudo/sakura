@@ -110,6 +110,14 @@ Entry format:
 - Evidence: `maps/main.go`, `entities/card.go`, `game/five_six_player_test.go`
 - Next action: add 5-6 player maps for Seafarers and Cities and Knights.
 
+- Area: Table mode (projector board, `/table`)
+- Mode: Base, 3-6 players, in-person
+- Rulebook: Base rulebook and 5-6 Player Extension
+- Repo status: partial (by design)
+- Notes: Board setup deviates from the rulebook's fixed spiral of lettered tokens: tokens are shuffled and re-dealt until no 6/8 touch. Harbors are evenly spaced, not copied from the printed frame. Production does not apply the bank-shortage rule because the bank is physical. Building costs, the distance rule, starting resources, trading, development cards, awards and the Special Build Phase are left to the players.
+- Evidence: `ui/src/table/model.ts`, `ui/src/table/model.test.ts`
+- Next action: optional fixed "beginner" layout; possible camera tracking of physical pieces (later phase).
+
 ### Cities and Knights
 
 - Area: Full parity audit coverage
