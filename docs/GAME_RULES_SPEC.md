@@ -26,7 +26,7 @@ Policy:
 
 ## Canonical Game Modes
 
-- `Mode = 1`: `Base` ("Basic" in UI)
+- `Mode = 1`: `Base` ("Base Game" in UI)
 - `Mode = 2`: `Cities and Knights`
 - `Mode = 3`: `Seafarers`
 
@@ -43,6 +43,7 @@ Source: `entities/game_mode.go`, `ui/src/lobby.ts`.
 - Core victory bonuses:
   - `Longest Road`: +2 VP (roads; Seafarers extends to roads+ships as trade route behavior)
   - `Largest Army`: +2 VP (tracked in Base and Seafarers via played Knight development cards)
+- Player colours: each player picks a colour in the lobby from six options (red, blue, orange, green, purple, cyan; `entities.PlayerColors`). Colours are unique per lobby; new players and bots get the first free one. The chosen colour is applied at game start and journalled (`JSetColor`).
 - Timer is server-authoritative and snapshot-based (`StateSeq`, `TimerPhaseId`, `TimerEndsAtMs`, `ServerNowMs`).
 - Active (non-spectator) players can toggle a manual pause/resume state; while paused, turn timer progression is frozen.
 
@@ -54,7 +55,8 @@ Status: Implemented.
 
 - Standard base-economy/resource gameplay.
 - Largest Army in this mode is tied to used Knight development cards.
-- UI and lobby label this mode as `Basic`.
+- UI and lobby label this mode as `Base Game`.
+- All player-facing text uses the official Catan terms: Settlement, City, Road, Ship, Development Card, Knight, Largest Army, Longest Road, Victory Point, Road Building, Year of Plenty, Monopoly, and for Cities & Knights: knights (recruit, promote, activate), City Wall, City Improvements (Trade, Politics, Science), Metropolis and Progress Cards.
 
 Primary references: `entities/game_mode.go`, `game/state.go`, `ui/src/lobby.ts`.
 
@@ -65,6 +67,8 @@ Status: Implemented for Base. Applies when a game starts with 5 or more players 
 - Board: if the selected map is `Base`, the game switches to `Base 5-6 Players` at start. This 30-hex board has rows of 3-4-5-6-5-4-3: 6 forest, 6 pasture, 6 fields, 5 hills, 5 mountains, 2 deserts, 28 number tokens, and 11 harbors (5 generic 3:1, 2 wool 2:1, one 2:1 each for wood, brick, wheat, ore). Other maps are left as chosen. Hosts can also pick `Base 5-6 Players` directly for any player count.
 - Bank: 24 of each resource (all modes) and a 34-card development deck (20 Knight, 5 VP, 3 Road Building, 3 Year of Plenty, 3 Monopoly) in Base/Seafarers.
 - Special Build Phase: lobby turns `SpecialBuild` on when max players is above 4 (already implemented).
+- Lobby: the Max Players stepper (2-6) sits on the main settings screen, not under Extra Options. Solo games fill every seat up to Max Players with bots. Players can also join under their own name (3-19 letters/numbers) instead of one of the four preset profiles, so up to 6 people can play.
+- In game, the player panel stack and the board zoom shrink to fit the screen when there are 5-6 players.
 
 Primary references: `maps/main.go`, `entities/card.go`, `entities/bank.go`, `game/game.go`, `game/five_six_player_test.go`.
 

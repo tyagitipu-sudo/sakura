@@ -133,7 +133,7 @@ func (ws *WsClient) handleBuildKnight() {
 		return
 	}
 
-	loc, ok := ws.promptChooseVertex("Choose location for warrior", vertices)
+	loc, ok := ws.promptChooseVertex("Choose location for knight", vertices)
 	if !ok {
 		return
 	}
@@ -151,7 +151,7 @@ func (ws *WsClient) handleActivateKnight() {
 		return
 	}
 
-	loc, ok := ws.promptChooseVertex("Choose warrior to activate", vertices)
+	loc, ok := ws.promptChooseVertex("Choose knight to activate", vertices)
 	if !ok {
 		return
 	}
@@ -196,7 +196,7 @@ func (ws *WsClient) handleBuildWall() {
 		return
 	}
 
-	loc, ok := ws.promptChooseVertex("Choose location for fence", vertices)
+	loc, ok := ws.promptChooseVertex("Choose location for city wall", vertices)
 	if !ok {
 		return
 	}

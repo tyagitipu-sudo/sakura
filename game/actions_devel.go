@@ -20,11 +20,11 @@ func (g *Game) UseDevelopmentCard(player *entities.Player, developmentCardType e
 
 	thisDeck := player.CurrentHand.GetDevelopmentCardDeck(developmentCardType)
 	if thisDeck == nil || thisDeck.Quantity < 1 {
-		return errors.New("cannot use action card")
+		return errors.New("cannot use development card")
 	}
 
 	if !thisDeck.CanUse {
-		return errors.New("cannot use action card this turn")
+		return errors.New("cannot use development card this turn")
 	}
 
 	useCard := func() {
@@ -359,7 +359,7 @@ func (g *Game) UseProgressCard(ct entities.DevelopmentCardType, player *entities
 		return g.UseProgressCoinWedding(player, dry)
 	}
 
-	return errors.New("no such action card")
+	return errors.New("no such development card")
 }
 
 func (g *Game) ComputeProgressCardsUsable(p *entities.Player) {

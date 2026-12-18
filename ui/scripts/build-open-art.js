@@ -54,12 +54,23 @@ function placeIcon(set, name, x, y, size, extraAttrs = "") {
 const TILE_WIDTH = 345; // regular pointy hex, 0.35 scale in board.ts gives ~121px
 const TILE_HEIGHT = 398;
 const tiles = {
-    wood: { frame: "tile12", icon: "wood" }, // grass_12, forest
+    // Forest is darkened and pasture is a light, tree-less meadow with sheep
+    // so the two green terrains are easy to tell apart at a glance.
+    wood: {
+        frame: "tile12", // grass_12, forest
+        icon: "wood",
+        tint: { a: [0.62, 0.66, 0.6], b: [0, 0, 0] },
+    },
     brick: { frame: "tile77", icon: "brick" }, // mars_18, hills
     wool: {
-        frame: "tile11", // grass_11, pasture
+        frame: "tile5", // grass_05, open pasture
         icon: "ewe",
-        tint: { a: [0.668, 0.683, 0.657], b: [54, 76, 34] },
+        tint: { a: [0.5, 0.5, 0.5], b: [158, 130, 52] },
+        decor: [
+            { icon: "ewe", x: 46, y: 214, size: 54 },
+            { icon: "ewe", x: 246, y: 226, size: 50 },
+            { icon: "ewe", x: 150, y: 300, size: 46 },
+        ],
     },
     wheat: {
         frame: "tile49", // sand_07, fields
@@ -89,6 +100,15 @@ async function buildTile(name, spec) {
             input: await sharp(Buffer.from(svg)).png().toBuffer(),
             left: Math.round((TILE_WIDTH - size) / 2),
             top: 58,
+        });
+    }
+    for (const d of spec.decor || []) {
+        const { width, height } = iconSize(twemoji, d.icon);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${d.size}" height="${d.size}" viewBox="0 0 ${d.size} ${d.size}"><g transform="scale(${d.size / Math.max(width, height)})">${iconBody(twemoji, d.icon)}</g></svg>`;
+        composites.push({
+            input: await sharp(Buffer.from(svg)).png().toBuffer(),
+            left: d.x,
+            top: d.y,
         });
     }
     const base = await img.png().toBuffer();
@@ -122,7 +142,7 @@ ${text}
 const resourceCards = {
     wood: { color: "#3f9b4a", dark: "#256b31", icon: "wood" },
     brick: { color: "#d4693f", dark: "#9c4223", icon: "brick" },
-    wool: { color: "#8fd16a", dark: "#5c9e3d", icon: "ewe" },
+    wool: { color: "#f1ead6", dark: "#b9a983", icon: "ewe" },
     wheat: { color: "#f2c94c", dark: "#c99a1c", icon: "sheaf-of-rice" },
     ore: { color: "#8e9aa8", dark: "#5d6875", icon: "rock" },
 };

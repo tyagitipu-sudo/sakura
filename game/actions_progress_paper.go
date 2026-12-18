@@ -60,7 +60,7 @@ func (g *Game) UseProgressPaperCrane(p *entities.Player, dry bool) error {
 
 	exp, err := g.BlockForAction(p, g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 		Type:    entities.PlayerActionTypeChooseImprovement,
-		Message: "Choose town improvement to complete",
+		Message: "Choose city improvement to complete",
 	})
 	if err != nil {
 		return err
@@ -109,7 +109,7 @@ func (g *Game) UseProgressPaperEngineer(p *entities.Player, dry bool) error {
 
 	res, err := g.BlockForAction(p, g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 		Type:    entities.PlayerActionTypeChooseVertex,
-		Message: "Choose location for fence",
+		Message: "Choose location for city wall",
 		Data:    entities.PlayerActionChooseVertex{Allowed: vertices},
 	})
 	if err != nil {
@@ -253,7 +253,7 @@ func (g *Game) UseProgressPaperMedicine(p *entities.Player, dry bool) error {
 
 	res, err := g.BlockForAction(p, g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 		Type:    entities.PlayerActionTypeChooseVertex,
-		Message: "Choose location for town",
+		Message: "Choose location for city",
 		Data:    entities.PlayerActionChooseVertex{Allowed: vertices},
 	})
 	if err != nil {
@@ -457,7 +457,7 @@ func (g *Game) UseProgressPaperSmith(p *entities.Player, dry bool) error {
 	}
 
 	if len(vertices1) <= 0 {
-		return errors.New("no warrior to upgrade")
+		return errors.New("no knight to promote")
 	}
 
 	if dry {
@@ -473,7 +473,7 @@ func (g *Game) UseProgressPaperSmith(p *entities.Player, dry bool) error {
 
 	res, err := g.BlockForAction(p, g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 		Type:    entities.PlayerActionTypeChooseVertex,
-		Message: "Choose warrior to upgrade",
+		Message: "Choose knight to promote",
 		Data:    entities.PlayerActionChooseVertex{Allowed: vertices1},
 	})
 	if err != nil {
@@ -512,7 +512,7 @@ func (g *Game) UseProgressPaperSmith(p *entities.Player, dry bool) error {
 
 	res, err = g.BlockForAction(p, g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 		Type:      entities.PlayerActionTypeChooseVertex,
-		Message:   "Choose warrior to upgrade",
+		Message:   "Choose knight to promote",
 		CanCancel: true,
 		Data:      entities.PlayerActionChooseVertex{Allowed: vertices2},
 	})

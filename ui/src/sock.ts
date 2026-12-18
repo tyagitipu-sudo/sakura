@@ -34,6 +34,7 @@ export enum MSG_TYPE {
     READY = "r",
     START_GAME = "sg",
     SINGLE_PLAYER = "sp",
+    SET_COLOR = "sc",
 
     // CHAT MESSAGE
     CHAT = "c",
@@ -109,6 +110,7 @@ export interface WsDataMessage {
 
     // Lobby params
     username?: string;
+    color?: string;
     settings?: any;
     advanced?: any;
     ready?: boolean;

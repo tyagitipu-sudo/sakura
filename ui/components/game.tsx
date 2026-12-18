@@ -356,7 +356,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                                         value={lobbyState.settings.Mode}
                                     >
                                         <option value={GAME_MODE.Base}>
-                                            Basic
+                                            Base Game
                                         </option>
                                         <option
                                             value={GAME_MODE.Seafarers}
@@ -496,6 +496,107 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                                 </div>
                             </div>
 
+                            {/* Player count and discard limit */}
+                            <div className={settingCardClasses}>
+                                <div className="grid gap-2.5 sm:grid-cols-2">
+                                    <div>
+                                        <label className={labelClasses} htmlFor="maxplayers-control">
+                                            Max Players
+                                        </label>
+                                        <div
+                                            id="maxplayers-control"
+                                            className={classNames(
+                                                valueControlClasses,
+                                                lobbyState.order !== 0
+                                                    ? "opacity-70"
+                                                    : "",
+                                            )}
+                                        >
+                                            <div className="flex items-center justify-between">
+                                                <button
+                                                    type="button"
+                                                    aria-label="Decrease max players"
+                                                    className={stepperButtonClasses}
+                                                    disabled={
+                                                        lobbyState.order !==
+                                                            0 ||
+                                                        lobbyState.settings
+                                                            .MaxPlayers <=
+                                                            minPlayers
+                                                    }
+                                                    onClick={() =>
+                                                        setMaxPlayers(
+                                                            Math.max(
+                                                                minPlayers,
+                                                                lobbyState
+                                                                    .settings
+                                                                    .MaxPlayers -
+                                                                    1,
+                                                            ),
+                                                        )
+                                                    }
+                                                >
+                                                    <ChevronLeftIcon className="w-5 h-5" />
+                                                </button>
+                                                <span className="text-2xl font-semibold leading-none min-w-[4.75rem]">
+                                                    {
+                                                        lobbyState.settings
+                                                            .MaxPlayers
+                                                    }
+                                                    /{maxPlayersLimit}
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    aria-label="Increase max players"
+                                                    className={stepperButtonClasses}
+                                                    disabled={
+                                                        lobbyState.order !==
+                                                            0 ||
+                                                        lobbyState.settings
+                                                            .MaxPlayers >=
+                                                            maxPlayersLimit
+                                                    }
+                                                    onClick={() =>
+                                                        setMaxPlayers(
+                                                            Math.min(
+                                                                maxPlayersLimit,
+                                                                lobbyState
+                                                                    .settings
+                                                                    .MaxPlayers +
+                                                                    1,
+                                                            ),
+                                                        )
+                                                    }
+                                                >
+                                                    <ChevronRightIcon className="w-5 h-5" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label className={labelClasses} htmlFor="discardlimit">
+                                            Discard Limit ({lobbyState.settings.DiscardLimit})
+                                        </label>
+                                        <input
+                                            className={rangeInputClasses}
+                                            aria-label="Discard Limit"
+                                            id="discardlimit"
+                                            type="range"
+                                            min={minDiscardLimit}
+                                            max={maxDiscardLimit}
+                                            step={1}
+                                            onChange={changeDiscard}
+                                            disabled={lobbyState.order !== 0}
+                                            value={lobbyState.settings.DiscardLimit}
+                                        />
+                                        <div className="flex justify-between text-xs text-[color:var(--ui-text-dim)] mt-1.5">
+                                            <span>{minDiscardLimit}</span>
+                                            <span>{maxDiscardLimit}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div className={settingCardClasses}>
                                 <div className="flex items-center justify-between gap-3">
                                     <div className={labelClasses + " !mb-0"}>
@@ -570,103 +671,6 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                                                 />
                                                 <span>Creative Mode</span>
                                             </label>
-                                        </div>
-                                        <div className="grid gap-2.5 sm:grid-cols-2">
-                                            <div>
-                                                <label className={labelClasses} htmlFor="maxplayers-control">
-                                                    Max Players
-                                                </label>
-                                                <div
-                                                    id="maxplayers-control"
-                                                    className={classNames(
-                                                        valueControlClasses,
-                                                        lobbyState.order !== 0
-                                                            ? "opacity-70"
-                                                            : "",
-                                                    )}
-                                                >
-                                                    <div className="flex items-center justify-between">
-                                                        <button
-                                                            type="button"
-                                                            aria-label="Decrease max players"
-                                                            className={stepperButtonClasses}
-                                                            disabled={
-                                                                lobbyState.order !==
-                                                                    0 ||
-                                                                lobbyState.settings
-                                                                    .MaxPlayers <=
-                                                                    minPlayers
-                                                            }
-                                                            onClick={() =>
-                                                                setMaxPlayers(
-                                                                    Math.max(
-                                                                        minPlayers,
-                                                                        lobbyState
-                                                                            .settings
-                                                                            .MaxPlayers -
-                                                                            1,
-                                                                    ),
-                                                                )
-                                                            }
-                                                        >
-                                                            <ChevronLeftIcon className="w-5 h-5" />
-                                                        </button>
-                                                        <span className="text-2xl font-semibold leading-none min-w-[4.75rem]">
-                                                            {
-                                                                lobbyState.settings
-                                                                    .MaxPlayers
-                                                            }
-                                                            /{maxPlayersLimit}
-                                                        </span>
-                                                        <button
-                                                            type="button"
-                                                            aria-label="Increase max players"
-                                                            className={stepperButtonClasses}
-                                                            disabled={
-                                                                lobbyState.order !==
-                                                                    0 ||
-                                                                lobbyState.settings
-                                                                    .MaxPlayers >=
-                                                                    maxPlayersLimit
-                                                            }
-                                                            onClick={() =>
-                                                                setMaxPlayers(
-                                                                    Math.min(
-                                                                        maxPlayersLimit,
-                                                                        lobbyState
-                                                                            .settings
-                                                                            .MaxPlayers +
-                                                                            1,
-                                                                    ),
-                                                                )
-                                                            }
-                                                        >
-                                                            <ChevronRightIcon className="w-5 h-5" />
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <label className={labelClasses} htmlFor="discardlimit">
-                                                    Discard Limit ({lobbyState.settings.DiscardLimit})
-                                                </label>
-                                                <input
-                                                    className={rangeInputClasses}
-                                                    aria-label="Discard Limit"
-                                                    id="discardlimit"
-                                                    type="range"
-                                                    min={minDiscardLimit}
-                                                    max={maxDiscardLimit}
-                                                    step={1}
-                                                    onChange={changeDiscard}
-                                                    disabled={lobbyState.order !== 0}
-                                                    value={lobbyState.settings.DiscardLimit}
-                                                />
-                                                <div className="flex justify-between text-xs text-[color:var(--ui-text-dim)] mt-1.5">
-                                                    <span>{minDiscardLimit}</span>
-                                                    <span>{maxDiscardLimit}</span>
-                                                </div>
-                                            </div>
                                         </div>
                                     </div>
                                 )}

@@ -82,7 +82,7 @@ func (g *Game) UseProgressCoinDeserter(p *entities.Player, dry bool) error {
 		Data: entities.PlayerActionChoosePlayer{
 			Choices: stealChoices,
 		},
-		Message: "Choose player to defect a warrior from",
+		Message: "Choose player to defect a knight from",
 	})
 	if err != nil {
 		return err
@@ -103,7 +103,7 @@ func (g *Game) UseProgressCoinDeserter(p *entities.Player, dry bool) error {
 
 	exp, err = g.BlockForAction(g.Players[stoleOrder], g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 		Type:    entities.PlayerActionTypeChooseVertex,
-		Message: "Choose warrior to remove",
+		Message: "Choose knight to remove",
 		Data:    entities.PlayerActionChooseVertex{Allowed: vertices},
 	})
 	if err != nil {
@@ -139,7 +139,7 @@ func (g *Game) UseProgressCoinDeserter(p *entities.Player, dry bool) error {
 	if p.BuildablesLeft[level] > 0 && len(buildLocations) > 0 && (level != entities.BTKnight3 || p.Improvements[int(entities.CardTypeCoin)] >= 3) {
 		exp, err = g.BlockForAction(p, g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 			Type:    entities.PlayerActionTypeChooseVertex,
-			Message: "Choose position for warrior",
+			Message: "Choose position for knight",
 			Data:    entities.PlayerActionChooseVertex{Allowed: buildLocations},
 		})
 		if err != nil {
@@ -458,7 +458,7 @@ func (g *Game) UseProgressCoinIntrigue(p *entities.Player, dry bool) error {
 	}
 
 	if len(vertices) == 0 {
-		return errors.New("no warrior to displace")
+		return errors.New("no knight to displace")
 	}
 
 	if p.GetIsBot() {
@@ -471,7 +471,7 @@ func (g *Game) UseProgressCoinIntrigue(p *entities.Player, dry bool) error {
 
 	exp, err := g.BlockForAction(p, 0, &entities.PlayerAction{
 		Type:      entities.PlayerActionTypeChooseVertex,
-		Message:   "Choose warrior to displace",
+		Message:   "Choose knight to displace",
 		Data:      entities.PlayerActionChooseVertex{Allowed: vertices},
 		CanCancel: true,
 	})
@@ -557,7 +557,7 @@ func (g *Game) UseProgressCoinSpy(p *entities.Player, dry bool) error {
 
 	exp, err = g.BlockForAction(p, g.TimerVals.DevCardSelect1ResourceForMonopoly, &entities.PlayerAction{
 		Type:    entities.PlayerActionTypeSelectCards,
-		Message: "Choose action card to steal",
+		Message: "Choose progress card to steal",
 		Data: entities.PlayerActionSelectCards{
 			Quantity:    1,
 			NotSelfHand: true,
@@ -623,7 +623,7 @@ func (g *Game) DiscardProgressCard(p *entities.Player) error {
 
 	exp, err := g.BlockForAction(p, g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 		Type:    entities.PlayerActionTypeSelectCards,
-		Message: "Choose action card to discard",
+		Message: "Choose progress card to discard",
 		Data: entities.PlayerActionSelectCards{
 			Quantity:    1,
 			NotSelfHand: true,

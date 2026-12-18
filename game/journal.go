@@ -149,6 +149,7 @@ const (
 
 	JSetUsername = 1401
 	JSetId       = 1402
+	JSetColor    = 1403
 )
 
 func (j *Journal) play(e *JournalEntry) {
@@ -211,6 +212,8 @@ func (j *Journal) play(e *JournalEntry) {
 		j.PSetUsername(e)
 	case JSetId:
 		j.PSetId(e)
+	case JSetColor:
+		j.PSetColor(e)
 	case JSetGameSettings:
 		j.PSetGameSettings(e)
 	case JSetAdvancedSettings:
@@ -806,6 +809,18 @@ func (j *Journal) PSetUsername(e *JournalEntry) {
 	order := e.Fields[0].(uint16)
 	username := e.Fields[1].(string)
 	j.g.SetUsername(j.g.Players[order], username)
+}
+
+func (j *Journal) WSetColor(p *entities.Player, color string) {
+	j.Write(JournalEntry{Type: JSetColor, Fields: []interface{}{
+		p.Order, color,
+	}})
+}
+
+func (j *Journal) PSetColor(e *JournalEntry) {
+	order := e.Fields[0].(uint16)
+	color := e.Fields[1].(string)
+	j.g.SetColor(j.g.Players[order], color)
 }
 
 func (j *Journal) WSetId(p *entities.Player, id string) {

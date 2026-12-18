@@ -230,6 +230,9 @@ func StartWs(hub *WsHub, w http.ResponseWriter, r *http.Request) {
 	}
 
 	client.Player = player
+	if !hub.Game.Initialized {
+		player.Color = hub.pickFreeColor(player.Color, client)
+	}
 
 	if hub.Game.Initialized {
 		gamePlayer, err := hub.Game.ReplacePlayer(player)

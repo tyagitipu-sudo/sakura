@@ -773,7 +773,7 @@ func (g *Game) BuildKnight(player *entities.Player, coordinates entities.Coordin
 	}
 
 	if !canBuild() {
-		return errors.New("cannot build warrior here")
+		return errors.New("cannot build knight here")
 	}
 
 	if !g.IsCreativeMode() {
@@ -840,7 +840,7 @@ func (g *Game) ActivateKnight(player *entities.Player, coordinates entities.Coor
 	}
 
 	if !canActivate() {
-		return errors.New("cannot activate warrior here")
+		return errors.New("cannot activate knight here")
 	}
 
 	if !g.IsCreativeMode() && !player.CurrentHand.HasResources(0, 0, 0, 1, 0) {
@@ -903,7 +903,7 @@ func (g *Game) BuildWall(player *entities.Player, coordinates entities.Coordinat
 	}
 
 	if !canBuild() {
-		return errors.New("cannot build fence here")
+		return errors.New("cannot build city wall here")
 	}
 
 	if !g.IsCreativeMode() {
@@ -961,7 +961,7 @@ func (g *Game) KnightChaseRobber(player *entities.Player, dry bool) error {
 
 	exp, err := g.BlockForAction(player, 0, &entities.PlayerAction{
 		Type:      entities.PlayerActionTypeChooseVertex,
-		Message:   "Choose warrior to chase away the robber",
+		Message:   "Choose knight to chase away the robber",
 		Data:      entities.PlayerActionChooseVertex{Allowed: vertices},
 		CanCancel: true,
 	})
@@ -1024,7 +1024,7 @@ func (g *Game) KnightMove(player *entities.Player, dry bool) error {
 	}
 
 	if len(vertices) == 0 {
-		return errors.New("no warrior to move")
+		return errors.New("no knight to move")
 	}
 
 	if dry {
@@ -1033,7 +1033,7 @@ func (g *Game) KnightMove(player *entities.Player, dry bool) error {
 
 	exp, err := g.BlockForAction(player, 0, &entities.PlayerAction{
 		Type:      entities.PlayerActionTypeChooseVertex,
-		Message:   "Choose warrior to move",
+		Message:   "Choose knight to move",
 		Data:      entities.PlayerActionChooseVertex{Allowed: vertices},
 		CanCancel: true,
 	})
@@ -1072,7 +1072,7 @@ func (g *Game) KnightMove(player *entities.Player, dry bool) error {
 
 	exp, err = g.BlockForAction(player, 0, &entities.PlayerAction{
 		Type:      entities.PlayerActionTypeChooseVertex,
-		Message:   "Choose location for warrior",
+		Message:   "Choose location for knight",
 		Data:      entities.PlayerActionChooseVertex{Allowed: destVertices},
 		CanCancel: true,
 	})
@@ -1146,7 +1146,7 @@ func (g *Game) DisplaceKnightInteractive(k *entities.Knight) {
 
 	exp, err := g.BlockForAction(k.GetOwner(), g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 		Type:      entities.PlayerActionTypeChooseVertex,
-		Message:   "Choose location for warrior",
+		Message:   "Choose location for knight",
 		Data:      entities.PlayerActionChooseVertex{Allowed: vertices},
 		CanCancel: true,
 	})

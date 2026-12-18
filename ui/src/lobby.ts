@@ -9,7 +9,7 @@ export enum GAME_MODE {
 }
 
 export const DISPLAY_GAME_MODE = {
-    [GAME_MODE.Base]: "Basic",
+    [GAME_MODE.Base]: "Base Game",
     [GAME_MODE.CitiesAndKnights]: "Cities and Knights",
     [GAME_MODE.Seafarers]: "Seafarers",
 };
