@@ -1,8 +1,8 @@
 import { sound } from "@pixi/sound";
 
 /**
- * Game sound effects. Built by scripts/build-sounds.sh from SFX Kit by
- * Wyzowl (CC0 1.0); see the /credits page.
+ * Game sound effects. Built by scripts/build-sounds.sh from the earshot
+ * catalogue by Leon Lin (MIT), rendered from CC0 recordings; see /credits.
  */
 export enum SOUND {
     DICE = "soundDice",
@@ -33,9 +33,8 @@ const FILES: Record<SOUND, string> = {
 };
 
 const VOLUME: Partial<Record<SOUND, number>> = {
-    [SOUND.BUILD]: 0.7,
-    [SOUND.OFFER]: 0.7,
-    [SOUND.CHAT]: 0.6,
+    [SOUND.BUILD]: 0.8,
+    [SOUND.OFFER]: 0.8,
 };
 
 /** Register every sound with @pixi/sound (safe to call more than once). */

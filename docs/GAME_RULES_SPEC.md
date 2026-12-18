@@ -61,6 +61,19 @@ Status: Implemented.
 
 Primary references: `entities/game_mode.go`, `game/state.go`, `ui/src/lobby.ts`.
 
+### Trading with "?" cards (house feature)
+
+Status: Implemented (all modes). Not part of the official rules.
+
+- A player trade can hold "?" cards on one side: `TradeOfferDetails.Give[0]` or `Ask[0]` (`entities.TradeWildcardSlot`) counts them. It means "you name the cards here".
+- At least one real card must be in the trade, and "?" cannot be on both sides. The bank refuses "?", and an `auto` trade with "?" always goes to players.
+- An offer with "?" cannot be accepted or completed (`AcceptOffer`, `CloseOffer`). Other players answer it with a normal counter-offer of real cards, which the current player can then complete as usual.
+- Bots answer the current player's "?" offer with a counter-offer: they put in their most plentiful resource when asked to give, or ask for their scarcest resource when offered "?", and only send it if they would accept that trade.
+
+Primary references: `game/actions.go` (`CreateOffer`, `AcceptOffer`, `CloseOffer`), `game/ai.go` (`fillWildcardOffer`), `game/trade_wildcard_test.go`.
+
+
+
 ### 5-6 players (extension rules)
 
 Status: Implemented for Base. Applies when a game starts with 5 or more players (`entities.IsLargeGame`).

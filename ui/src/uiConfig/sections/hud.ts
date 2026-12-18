@@ -31,16 +31,17 @@ export const hudConfig: UIConfig["hud"] = {
     chat: {
         laneWidth: RIGHT_RAIL_PANEL_WIDTH,
         laneHeight: 40,
-        windowWidth: 268,
-        windowHeight: 180,
+        // The open chat covers the game log and the chat lane exactly.
+        windowWidth: RIGHT_RAIL_PANEL_WIDTH,
+        windowHeight: 344,
         minWindowBottom: 250,
         popupRightInset: 20,
         popupTailInset: 50,
         inputInsetRight: RHYTHM * 6,
         inputInsetBottom: 256,
-        inputHeight: RHYTHM * 7,
+        inputHeight: RHYTHM * 8,
         inputBorderWidth: 2,
-        inputHorizontalPadding: RHYTHM,
+        inputHorizontalPadding: RHYTHM * 2,
     },
     resourceBank: {
         width: RIGHT_RAIL_PANEL_WIDTH,
