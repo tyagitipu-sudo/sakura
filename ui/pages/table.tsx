@@ -1,7 +1,7 @@
 import type { NextPage } from "next";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import tileDesert from "../assets/runtime/base/board/textures/tile-desert.png";
 import tileWood from "../assets/runtime/base/board/textures/tile-wood.png";
@@ -185,7 +185,7 @@ interface BoardProps {
     onVertex: (key: string) => void;
 }
 
-function BoardSvg({ state, view, highlight, dimOthers, mode, showCorners, onHex, onVertex }: BoardProps) {
+const BoardSvg = memo(function BoardSvg({ state, view, highlight, dimOthers, mode, showCorners, onHex, onVertex }: BoardProps) {
     const { board } = state;
 
     const box = useMemo(() => {
@@ -208,15 +208,6 @@ function BoardSvg({ state, view, highlight, dimOthers, mode, showCorners, onHex,
             className="w-full h-full block"
             style={{ touchAction: "none" }}
         >
-            <defs>
-                <filter id="tm-glow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="9" result="b" />
-                    <feMerge>
-                        <feMergeNode in="b" />
-                        <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                </filter>
-            </defs>
             <g transform={`rotate(${view.rotation}) scale(${view.zoom})`}>
                 {board.sea.map((p, i) => (
                     <polygon key={`s${i}`} points={polyPoints(hexCorners(p, HEX_SIZE * 1.01))} fill="#174a73" />
@@ -268,14 +259,22 @@ function BoardSvg({ state, view, highlight, dimOthers, mode, showCorners, onHex,
                             />
                             <polygon points={polyPoints(hexCorners(h))} fill="none" stroke="#2b2216" strokeWidth="3" />
                             {isLit && (
-                                <polygon
-                                    className={h.id === blocked ? "" : "tm-pulse"}
-                                    points={polyPoints(hexCorners(h, HEX_SIZE * 0.94))}
-                                    fill="none"
-                                    stroke={h.id === blocked ? "#ff3b3b" : "#ffe14d"}
-                                    strokeWidth="12"
-                                    filter="url(#tm-glow)"
-                                />
+                                // Plain strokes instead of a blur filter: cheap enough for a Raspberry Pi.
+                                <g className={h.id === blocked ? "" : "tm-pulse"}>
+                                    <polygon
+                                        points={polyPoints(hexCorners(h, HEX_SIZE * 0.92))}
+                                        fill="none"
+                                        stroke={h.id === blocked ? "#ff3b3b" : "#ffe14d"}
+                                        strokeOpacity="0.35"
+                                        strokeWidth="22"
+                                    />
+                                    <polygon
+                                        points={polyPoints(hexCorners(h, HEX_SIZE * 0.92))}
+                                        fill="none"
+                                        stroke={h.id === blocked ? "#ff3b3b" : "#ffe14d"}
+                                        strokeWidth="9"
+                                    />
+                                </g>
                             )}
                             {h.number !== null && (
                                 <g transform={`translate(${h.x},${h.y + 18})`}>
@@ -349,7 +348,7 @@ function BoardSvg({ state, view, highlight, dimOthers, mode, showCorners, onHex,
             </g>
         </svg>
     );
-}
+});
 
 /* ------------------------------------------------------------------ */
 /* Setup                                                               */
@@ -815,7 +814,7 @@ const TablePage: NextPage = () => {
             </Head>
             <style>{`
                 @keyframes tmPulse { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
-                .tm-pulse { animation: tmPulse 1.1s ease-in-out infinite; }
+                .tm-pulse { animation: tmPulse 1.1s ease-in-out 6; will-change: opacity; }
             `}</style>
 
             <div className="absolute inset-0">
