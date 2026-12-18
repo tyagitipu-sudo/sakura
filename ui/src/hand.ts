@@ -748,36 +748,36 @@ function cardClick(cardType: number) {
 function getDevCardText(type: DevelopmentCardType) {
     switch (type) {
         case DevelopmentCardType.Knight:
-            return "Warrior: Move the robber and steal a card from an adjacent player";
+            return "Knight: Move the Robber and steal 1 resource card from a player next to it. Counts toward Largest Army.";
         case DevelopmentCardType.VictoryPoint:
-            return "Victory Point: An extra point that is hidden from other players.";
+            return "Victory Point: Worth 1 Victory Point, kept hidden until it wins you the game.";
         case DevelopmentCardType.Monopoly:
-            return "Monopoly: Steal all cards of a type from all players";
+            return "Monopoly: Name a resource. Every other player gives you all of their cards of that resource.";
         case DevelopmentCardType.RoadBuilding:
-            return "Road Builder: Build two roads for free anywhere on the island";
+            return "Road Building: Place 2 new roads for free.";
         case DevelopmentCardType.YearOfPlenty:
-            return "Harvest: Get any two cards from the market for free";
+            return "Year of Plenty: Take any 2 resource cards from the bank.";
 
         case DevelopmentCardType.ProgressPaperAlchemist:
             return "Alchemist: Choose the next dice roll to your convenience";
         case DevelopmentCardType.ProgressPaperCrane:
-            return "Crane: Build a town upgrade using one less commodity";
+            return "Crane: Build a city improvement for 1 commodity less";
         case DevelopmentCardType.ProgressPaperEngineer:
-            return "Engineer: Build one fence for free";
+            return "Engineer: Build 1 city wall for free";
         case DevelopmentCardType.ProgressPaperInventor:
             return "Inventor: Swap two black numbers on the board except 2 and 12";
         case DevelopmentCardType.ProgressPaperIrrigation:
-            return "Irrigation: Receive 2 Wheat for each Wheat tile with your adjacent building";
+            return "Irrigation: Take 2 grain for each fields hex next to your settlements or cities";
         case DevelopmentCardType.ProgressPaperMedicine:
-            return "Medicine: Build a town with 2 Ore and 1 Wheat";
+            return "Medicine: Upgrade a settlement to a city for 2 ore and 1 grain";
         case DevelopmentCardType.ProgressPaperMining:
-            return "Mining: Receive 2 Ore for each Ore tile with your adjacent building";
+            return "Mining: Take 2 ore for each mountains hex next to your settlements or cities";
         case DevelopmentCardType.ProgressPaperPrinter:
-            return "Printer: One victory point that stays with you";
+            return "Printer: 1 Victory Point that stays with you";
         case DevelopmentCardType.ProgressPaperRoadBuilding:
-            return "Road Builder: Build two roads for free anywhere on the island";
+            return "Road Building: Place 2 new roads for free.";
         case DevelopmentCardType.ProgressPaperSmith:
-            return "Smith: Upgrade two warriors for free";
+            return "Smith: Promote 2 knights for free";
 
         case DevelopmentCardType.ProgressClothCommercialHarbor:
             return "Commercial Harbor: Force each player to trade one commodity for one resource";
@@ -788,26 +788,26 @@ function getDevCardText(type: DevelopmentCardType) {
         case DevelopmentCardType.ProgressClothMerchantFleet:
             return "Merchant Fleet: Obtain 2:1 trade for any card type for one turn";
         case DevelopmentCardType.ProgressClothResourceMonopoly:
-            return "Resource Monopoly: Steal upto 2 resources each of any kind from all players";
+            return "Resource Monopoly: Name a resource; every player gives you up to 2 of it";
         case DevelopmentCardType.ProgressClothTradeMonopoly:
-            return "Trade Monopoly: Steal upto 1 commodity each of any kind from all players";
+            return "Trade Monopoly: Name a commodity; every player gives you 1 of it";
 
         case DevelopmentCardType.ProgressCoinBishop:
-            return "Bishop: Move the robber and steal a card from all adjacent players";
+            return "Bishop: Move the Robber and steal 1 card from each player next to it";
         case DevelopmentCardType.ProgressCoinConstitution:
-            return "Constitution: One victory point that stays with you";
+            return "Constitution: 1 Victory Point that stays with you";
         case DevelopmentCardType.ProgressCoinDeserter:
-            return "Deserter: Defect one warrior from another player chosen by the other player";
+            return "Deserter: Another player removes 1 of their knights and you place one of equal strength";
         case DevelopmentCardType.ProgressCoinDiplomat:
             return "Diplomat: Remove one road of any player. If you remove your own road, you may place it elsewhere.";
         case DevelopmentCardType.ProgressCoinIntrigue:
-            return "Intrigue: Displace a warrior of another player adjacent to your road";
+            return "Intrigue: Displace an opponent's knight that touches your road";
         case DevelopmentCardType.ProgressCoinSaboteur:
             return "Saboteur: Force all players with equal or more points to discard half their cards";
         case DevelopmentCardType.ProgressCoinSpy:
-            return "Spy: Steal an action card of your choice from another player";
+            return "Spy: Look at a player's progress cards and take 1";
         case DevelopmentCardType.ProgressCoinWarlord:
-            return "Warlord: Activate all warriors for free";
+            return "Warlord: Activate all your knights for free";
         case DevelopmentCardType.ProgressCoinWedding:
             return "Wedding: Force all players with more points to gift you 2 cards of their choice";
 

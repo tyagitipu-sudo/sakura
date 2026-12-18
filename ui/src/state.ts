@@ -757,18 +757,18 @@ export function renderGameState(gs: GameState, commandHub: CommandHub) {
                 rowLayout.dcardX,
                 rowLayout.cardY,
                 assets.ICON.DCARD,
-                "Number of action cards this player currently holds",
+                "Number of development cards this player holds",
             );
             spriteset.road = createIconCounter(
                 rowLayout.roadX,
                 rowLayout.iconY,
                 assets.ICON.ROAD,
-                "Length of the longest road of this player",
+                "Length of this player's longest road (Longest Road needs 5+)",
             );
             const knightTooltip =
                 settings.Mode == GameMode.CitiesAndKnights
-                    ? "Active number of Warriors with allegiance to this player"
-                    : "Number of played Knight cards (Largest Army progress)";
+                    ? "Strength of this player's active knights"
+                    : "Knight cards played (Largest Army needs 3+)";
             spriteset.knights = createIconCounter(
                 rowLayout.knightX,
                 rowLayout.iconY,
@@ -1046,20 +1046,24 @@ export function isPendingBuildPlacement(target: BuildToggleTarget): boolean {
         case "s":
             return actionType === "cv" && message.includes("settlement");
         case "c":
-            return actionType === "cv" && message.includes("city");
+            return actionType === "cv" && message.includes("city") &&
+                !message.includes("city wall") &&
+                !message.includes("metropolis") &&
+                !message.includes("sacrifice") &&
+                !message.includes("improvement");
         case "w":
-            return actionType === "cv" && message.includes("fence");
+            return actionType === "cv" && message.includes("city wall");
         case "k":
-            return actionType === "cv" && message.includes("location for warrior");
+            return actionType === "cv" && message.includes("location for knight");
         case "ka":
-            return actionType === "cv" && message.includes("warrior to activate");
+            return actionType === "cv" && message.includes("knight to activate");
         case "kr":
             return (
                 actionType === "cv" &&
-                message.includes("warrior to chase away the robber")
+                message.includes("knight to chase away the robber")
             );
         case "km":
-            return actionType === "cv" && message.includes("warrior to move");
+            return actionType === "cv" && message.includes("knight to move");
         default:
             return false;
     }

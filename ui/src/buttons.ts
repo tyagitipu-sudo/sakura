@@ -724,7 +724,7 @@ export function render(commandHub: CommandHub) {
         buttons.buildSettlement.addChild(cs.sprite);
         buttons.buildSettlement.tooltip = new windows.TooltipHandler(
             buttons.buildSettlement,
-            "Build a village",
+            "Build a Settlement",
         ).setCards([1, 2, 3, 4]);
     }
 
@@ -760,7 +760,7 @@ export function render(commandHub: CommandHub) {
         buttons.buildCity.addChild(cs.sprite);
         buttons.buildCity.tooltip = new windows.TooltipHandler(
             buttons.buildCity,
-            "Build a town",
+            "Build a City",
         ).setCards([4, 4, 5, 5, 5]);
     }
 
@@ -796,7 +796,7 @@ export function render(commandHub: CommandHub) {
         buttons.buildRoad.addChild(cs.sprite);
         buttons.buildRoad.tooltip = new windows.TooltipHandler(
             buttons.buildRoad,
-            "Build a road",
+            "Build a Road",
         ).setCards([1, 2]);
     }
 
@@ -821,7 +821,7 @@ export function render(commandHub: CommandHub) {
         container.addChild(buttons.buyDevelopmentCard);
         buttons.buyDevelopmentCard.tooltip = new windows.TooltipHandler(
             buttons.buyDevelopmentCard,
-            "Buy an action card",
+            "Buy a Development Card",
         ).setCards([3, 4, 5]);
     }
 
@@ -845,7 +845,7 @@ export function render(commandHub: CommandHub) {
         container.addChild(buttons.buyDevelopmentCard);
         buttons.buyDevelopmentCard.tooltip = new windows.TooltipHandler(
             buttons.buyDevelopmentCard,
-            "Buy an action card",
+            "Buy a Development Card",
         ).setCards([3, 4, 5]);
     }
 
@@ -895,7 +895,7 @@ export function render(commandHub: CommandHub) {
         buttons.buildShip.addChild(cs.sprite);
         buttons.buildShip.tooltip = new windows.TooltipHandler(
             buttons.buildShip,
-            "Build a ship",
+            "Build a Ship",
         ).setCards([1, 3]);
 
         buttons.moveShip = getButtonSprite(
@@ -953,7 +953,7 @@ export function render(commandHub: CommandHub) {
         buttons.buildWall.addChild(cs.sprite);
         buttons.buildWall.tooltip = new windows.TooltipHandler(
             buttons.buildWall,
-            "Buy a town fence",
+            "Build a City Wall",
         ).setCards([2, 2]);
     }
 
@@ -1005,7 +1005,7 @@ export function render(commandHub: CommandHub) {
         container1.addChild(buttons.openKnightBox);
         buttons.openKnightBox.tooltip = new windows.TooltipHandler(
             buttons.openKnightBox,
-            "Build, upgrade, activate and use Warriors",
+            "Build, promote, activate and use Knights",
         );
 
         // Knight box
@@ -1043,7 +1043,7 @@ export function render(commandHub: CommandHub) {
             kbc.addChild(b);
             b.tooltip = new windows.TooltipHandler(
                 b,
-                "Build or upgrade a warrior",
+                "Recruit or promote a Knight",
             ).setCards([3, 5]);
         }
 
@@ -1069,7 +1069,7 @@ export function render(commandHub: CommandHub) {
             kbc.addChild(b);
             b.tooltip = new windows.TooltipHandler(
                 b,
-                "Activate a warrior",
+                "Activate a Knight",
             ).setCards([4]);
         }
 
@@ -1095,7 +1095,7 @@ export function render(commandHub: CommandHub) {
             kbc.addChild(b);
             b.tooltip = new windows.TooltipHandler(
                 b,
-                "Chase away the robber using a warrior",
+                "Chase away the Robber with a Knight",
             );
         }
 
@@ -1119,7 +1119,7 @@ export function render(commandHub: CommandHub) {
             kbc.addChild(b);
             b.tooltip = new windows.TooltipHandler(
                 b,
-                "Move a warrior to a different position",
+                "Move a Knight",
             );
         }
     }
@@ -1154,7 +1154,7 @@ export function render(commandHub: CommandHub) {
         container1.addChild(b);
         b.tooltip = new windows.TooltipHandler(
             b,
-            "Build improvements and wonders",
+            "Build City Improvements",
         );
 
         const ibc = createDockBackground(
@@ -1200,7 +1200,7 @@ export function render(commandHub: CommandHub) {
             ibc.addChild(b);
             b.tooltip = new windows.TooltipHandler(
                 b,
-                "Build scientific improvements",
+                "Build Science improvements (paper)",
             );
         }
 
@@ -1224,7 +1224,7 @@ export function render(commandHub: CommandHub) {
             ibc.addChild(b);
             b.tooltip = new windows.TooltipHandler(
                 b,
-                "Build mercantile improvements",
+                "Build Trade improvements (cloth)",
             );
         }
 
@@ -1248,7 +1248,7 @@ export function render(commandHub: CommandHub) {
             ibc.addChild(b);
             b.tooltip = new windows.TooltipHandler(
                 b,
-                "Build militaristic improvements",
+                "Build Politics improvements (coin)",
             );
         }
     }
@@ -1300,7 +1300,7 @@ export function render(commandHub: CommandHub) {
         canvas.app.stage.addChild(b);
         b.tooltip = new windows.TooltipHandler(
             b,
-            "Request a special build phase",
+            "Request a Special Building Phase",
         );
     }
 }

@@ -26,7 +26,7 @@ Policy:
 
 ## Canonical Game Modes
 
-- `Mode = 1`: `Base` ("Basic" in UI)
+- `Mode = 1`: `Base` ("Base Game" in UI)
 - `Mode = 2`: `Cities and Knights`
 - `Mode = 3`: `Seafarers`
 
@@ -55,7 +55,8 @@ Status: Implemented.
 
 - Standard base-economy/resource gameplay.
 - Largest Army in this mode is tied to used Knight development cards.
-- UI and lobby label this mode as `Basic`.
+- UI and lobby label this mode as `Base Game`.
+- All player-facing text uses the official Catan terms: Settlement, City, Road, Ship, Development Card, Knight, Largest Army, Longest Road, Victory Point, Road Building, Year of Plenty, Monopoly, and for Cities & Knights: knights (recruit, promote, activate), City Wall, City Improvements (Trade, Politics, Science), Metropolis and Progress Cards.
 
 Primary references: `entities/game_mode.go`, `game/state.go`, `ui/src/lobby.ts`.
 

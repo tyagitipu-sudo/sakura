@@ -167,7 +167,8 @@ function getSetupPreviewType(action: tsg.PlayerAction): SetupPreviewType {
     const message = String(action.Message || "").toLowerCase();
     if (message.includes("road/ship")) return "road_or_ship";
     if (message.includes("settlement")) return buttons.ButtonType.Settlement;
-    if (message.includes("city")) return buttons.ButtonType.City;
+    if (message.includes("city") && !message.includes("city wall"))
+        return buttons.ButtonType.City;
     if (message.includes("ship")) return buttons.ButtonType.Ship;
     return buttons.ButtonType.Road;
 }

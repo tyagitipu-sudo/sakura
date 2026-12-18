@@ -39,7 +39,7 @@ func (g *Game) CanBuildImprovement(p *entities.Player, ct entities.CardType) err
 		}
 	}
 	if !hasCity {
-		return errors.New("no town to improve")
+		return errors.New("no city to improve")
 	}
 
 	// Check player has at least one free city if building metropolis
@@ -55,7 +55,7 @@ func (g *Game) CanBuildImprovement(p *entities.Player, ct entities.CardType) err
 				}
 			}
 			if !hasEmptyCity {
-				return errors.New("no town that can hold a wonder")
+				return errors.New("no city that can hold a metropolis")
 			}
 		}
 	}
@@ -144,7 +144,7 @@ func (g *Game) BuildCityImprovement(p *entities.Player, ct entities.CardType) er
 
 			exp, err := g.BlockForAction(p, g.TimerVals.ActionBonusPlaceCity, &entities.PlayerAction{
 				Type:    entities.PlayerActionTypeChooseVertex,
-				Message: "Choose town to place wonder",
+				Message: "Choose city for the metropolis",
 				Data:    entities.PlayerActionChooseVertex{Allowed: vertices},
 			})
 			if err != nil {

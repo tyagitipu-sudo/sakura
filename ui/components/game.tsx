@@ -356,7 +356,7 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                                         value={lobbyState.settings.Mode}
                                     >
                                         <option value={GAME_MODE.Base}>
-                                            Basic
+                                            Base Game
                                         </option>
                                         <option
                                             value={GAME_MODE.Seafarers}

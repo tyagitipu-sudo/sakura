@@ -129,7 +129,7 @@ func (g *Game) BarbarianDistributeProgressCards(players []*entities.Player) {
 		p.ChoosingProgressCard = true
 		exp, err := g.BlockForAction(p, g.TimerVals.SelectCardsToDiscard, &entities.PlayerAction{
 			Type:    entities.PlayerActionTypeChooseImprovement,
-			Message: "Choose type of action card to receive",
+			Message: "Choose type of progress card to receive",
 		})
 		if err != nil {
 			return
@@ -227,7 +227,7 @@ func (g *Game) BarbarianDestruction(players []*entities.Player) {
 				Data: &entities.PlayerActionChooseVertex{
 					Allowed: vertices,
 				},
-				Message: "Choose town to sacrifice",
+				Message: "Choose city to sacrifice",
 			})
 			if err != nil {
 				return
