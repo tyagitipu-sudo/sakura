@@ -63,6 +63,7 @@ type (
 		BankWheat          int16          `msgpack:"bt"`
 		BankOre            int16          `msgpack:"bo"`
 		BankDevRemaining   int16          `msgpack:"bd"`
+		SpecialBuildPhase  bool           `msgpack:"sbp"`
 
 		BarbarianPosition int       `msgpack:"bp"`
 		BarbarianStrength int       `msgpack:"bs"`

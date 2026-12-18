@@ -127,7 +127,10 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
         }
     }, [commands, router.query.sp]);
 
-    const mapOptions = lobbyState.settingsOptions?.MapName || [];
+    // Seafarers scenario maps are hidden along with the Seafarers mode.
+    const mapOptions = (lobbyState.settingsOptions?.MapName || []).filter(
+        (name: string) => !name.startsWith("Seafarers"),
+    );
     const [showTimerInfo, setShowTimerInfo] = useState(false);
     const [showGameOptions, setShowGameOptions] = useState(false);
 
@@ -360,18 +363,10 @@ const Game: FunctionComponent<{ gameId: string }> = ({ gameId }) => {
                                         <option value={GAME_MODE.Base}>
                                             Base Game
                                         </option>
-                                        <option
-                                            value={GAME_MODE.Seafarers}
-                                        >
-                                            Seafarers
-                                        </option>
-                                        <option
-                                            value={
-                                                GAME_MODE.CitiesAndKnights
-                                            }
-                                        >
-                                            Cities and Knights
-                                        </option>
+                                        {/* Seafarers and Cities and Knights are
+                                            hidden: this fork plays the base game
+                                            (3-4 players, plus the 5-6 player
+                                            extension) only. */}
                                     </select>
                                 </div>
                                 <div className={settingCardClasses}>

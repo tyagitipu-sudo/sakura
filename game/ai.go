@@ -610,55 +610,58 @@ func (ai *AI) tickPlayer(p *entities.Player) bool {
 		return false
 	}
 
-	// Player trade
-	if !ai.tradeChecked {
-		tradeCheck(false)
-		ai.tradeChecked = true
-		return true
-	} else {
-		ai.tradeTime--
-		openOffer := func(p *entities.Player) bool {
-			for _, offer := range ai.g.CurrentOffers {
-				for order, a := range offer.Acceptances {
-					if a == 0 && order != int(p.Order) {
-						return true
-					}
-				}
-			}
-			return false
-		}
-
-		if ai.tradeTime <= 0 || !openOffer(p) {
-			ai.tradeTime = 0
-			for _, o := range ai.g.CurrentOffers {
-				acceptors := make([]int, 0)
-				for i, a := range o.Acceptances {
-					if a == 1 && i != int(p.Order) {
-						acceptors = append(acceptors, i)
-					}
-				}
-
-				if len(acceptors) > 0 {
-					aorder := acceptors[rand.Intn(len(acceptors))]
-					if offerScore(o) > 0 {
-						err := ai.g.CloseOffer(o.Id, p, uint16(aorder))
-						if err == nil {
-							ai.tradeTime = 6
-							ai.tradeChecked = false
+	// No trading of any kind during a Special Build Phase.
+	if !ai.g.SpecialBuildPhase {
+		// Player trade
+		if !ai.tradeChecked {
+			tradeCheck(false)
+			ai.tradeChecked = true
+			return true
+		} else {
+			ai.tradeTime--
+			openOffer := func(p *entities.Player) bool {
+				for _, offer := range ai.g.CurrentOffers {
+					for order, a := range offer.Acceptances {
+						if a == 0 && order != int(p.Order) {
 							return true
 						}
 					}
 				}
+				return false
 			}
-			ai.g.BroadcastMessage(&entities.Message{Type: entities.MessageTypeTradeCloseOffers})
-		} else {
+
+			if ai.tradeTime <= 0 || !openOffer(p) {
+				ai.tradeTime = 0
+				for _, o := range ai.g.CurrentOffers {
+					acceptors := make([]int, 0)
+					for i, a := range o.Acceptances {
+						if a == 1 && i != int(p.Order) {
+							acceptors = append(acceptors, i)
+						}
+					}
+
+					if len(acceptors) > 0 {
+						aorder := acceptors[rand.Intn(len(acceptors))]
+						if offerScore(o) > 0 {
+							err := ai.g.CloseOffer(o.Id, p, uint16(aorder))
+							if err == nil {
+								ai.tradeTime = 6
+								ai.tradeChecked = false
+								return true
+							}
+						}
+					}
+				}
+				ai.g.BroadcastMessage(&entities.Message{Type: entities.MessageTypeTradeCloseOffers})
+			} else {
+				return true
+			}
+		}
+
+		// Bank trade
+		if tradeCheck(true) {
 			return true
 		}
-	}
-
-	// Bank trade
-	if tradeCheck(true) {
-		return true
 	}
 
 	if !ai.noBuildRoad && p.CanBuild(entities.BTRoad) == nil {
@@ -705,7 +708,7 @@ func (ai *AI) tickPlayer(p *entities.Player) bool {
 		}
 	}
 
-	if len(devCards) > 0 {
+	if len(devCards) > 0 && !ai.g.SpecialBuildPhase {
 		dc := devCards[rand.Intn(len(devCards))]
 		err := ai.g.UseDevelopmentCard(p, dc)
 		if err != nil {

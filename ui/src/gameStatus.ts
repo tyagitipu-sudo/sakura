@@ -80,6 +80,12 @@ function buildStatusText() {
     if (currentState?.HasPendingAction) {
         return `${currentName} is choosing an action`;
     }
+    if (gs.SpecialBuildPhase) {
+        if (Number(gs.CurrentPlayerOrder) === getThisPlayerOrder()) {
+            return "Special Build Phase: build or buy, then End Turn to pass";
+        }
+        return `Special Build Phase: ${currentName} may build`;
+    }
     if (Number(gs.CurrentPlayerOrder) === getThisPlayerOrder()) {
         return "Your turn";
     }

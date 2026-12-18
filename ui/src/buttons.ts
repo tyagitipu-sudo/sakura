@@ -9,7 +9,6 @@ import * as assets from "./assets";
 import * as windows from "./windows";
 import {
     computeActionBarPosition,
-    computeSpecialBuildPosition,
 } from "./hudLayout";
 import { buildHUDLayout } from "./hud/layoutEngine";
 import type { HUDLayoutResult } from "./hud/types";
@@ -1273,36 +1272,12 @@ export function render(commandHub: CommandHub) {
         container.addChild(buttons.endTurn);
         buttons.endTurn.tooltip = new windows.TooltipHandler(
             buttons.endTurn,
-            "End the current turn",
+            "End your turn, or pass in the Special Build Phase",
         );
     }
 
-    // Special Build phase request
-    if (state.settings.SpecialBuild) {
-        const b = getButtonSprite(
-            ButtonType.SpecialBuild,
-            128 / 3,
-            0,
-            playerColor,
-            rerender,
-        );
-        buttons.specialBuild = b;
-        b.reactDisable = true;
-        b.setEnabled(true);
-        const pos = computeSpecialBuildPosition({
-            canvasWidth: canvas.getWidth(),
-            canvasHeight: canvas.getHeight(),
-        });
-        b.x = pos.x;
-        b.y = pos.y;
-        b.zIndex = 1000;
-        b.onClick(rerenderAnd(commandHub.specialBuild));
-        canvas.app.stage.addChild(b);
-        b.tooltip = new windows.TooltipHandler(
-            b,
-            "Request a Special Building Phase",
-        );
-    }
+    // The Special Build Phase is offered automatically to every player who
+    // can build, so there is no request button.
 }
 
 /**

@@ -53,6 +53,7 @@ func (g *Game) GetGameState() *entities.GameState {
 		BankWheat:          g.Bank.Hand.GetCardDeck(entities.CardTypeWheat).Quantity,
 		BankOre:            g.Bank.Hand.GetCardDeck(entities.CardTypeOre).Quantity,
 		BankDevRemaining:   int16(g.GetBankDevelopmentRemaining()),
+		SpecialBuildPhase:  g.SpecialBuildPhase,
 
 		BarbarianPosition: g.BarbarianPosition,
 		BarbarianStrength: g.GetBarbarianStrength(),
@@ -146,7 +147,9 @@ func (g *Game) GetPlayerSecretState(p *entities.Player) entities.PlayerSecretSta
 		ImproveCloth: p.ChoosingProgressCard || (!busy || p.UsingDevCard == entities.ProgressPaperCrane) && (g.CanBuildImprovement(p, entities.CardTypeCloth) == nil),
 		ImproveCoin:  p.ChoosingProgressCard || (!busy || p.UsingDevCard == entities.ProgressPaperCrane) && (g.CanBuildImprovement(p, entities.CardTypeCoin) == nil),
 
-		SpecialBuild: g.Settings.SpecialBuild && g.CurrentPlayer != p && g.SpecialBuildStarter != p && !p.SpecialBuild,
+		// Every player who can build is offered the phase automatically, so
+		// there is nothing to request.
+		SpecialBuild: false,
 	}
 
 	g.ComputeProgressCardsUsable(p)
