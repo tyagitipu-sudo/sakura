@@ -51,6 +51,37 @@ func (g *Game) ensureNotSpecialBuildPhase() error {
 	return nil
 }
 
+// canSpecialBuild reports whether p could do anything in a Special Build
+// Phase right now: build a road, settlement or city somewhere legal, or buy
+// a development card. Players who can't are skipped so a 5-6 player round
+// doesn't wait on everyone's timer.
+func (g *Game) canSpecialBuild(p *entities.Player) bool {
+	if p == nil || p.IsSpectator {
+		return false
+	}
+	if g.ensureCanBuild(p, entities.BTSettlement) == nil &&
+		len(p.GetBuildLocationsSettlement(g.Graph, false, false)) > 0 {
+		return true
+	}
+	if g.ensureCanBuild(p, entities.BTCity) == nil &&
+		len(p.GetBuildLocationsCity(g.Graph)) > 0 {
+		return true
+	}
+	if g.ensureCanBuild(p, entities.BTRoad) == nil &&
+		len(p.GetBuildLocationsRoad(g.Graph, false)) > 0 {
+		return true
+	}
+	if g.Mode == entities.Seafarers && g.ensureCanBuild(p, entities.BTShip) == nil &&
+		len(p.GetBuildLocationsShip(g.Graph)) > 0 {
+		return true
+	}
+	if g.Mode != entities.CitiesAndKnights && p.CanBuyDevelopmentCard() &&
+		g.GetBankDevelopmentRemaining() > 0 {
+		return true
+	}
+	return false
+}
+
 func (g *Game) applyCurrentPlayerTimerBonus(player *entities.Player, seconds int) {
 	if seconds <= 0 || player == nil || g.CurrentPlayer == nil {
 		return
@@ -1236,7 +1267,7 @@ func (g *Game) EndTurn(player *entities.Player) error {
 			if p == g.SpecialBuildStarter {
 				break
 			}
-			if p.SpecialBuild {
+			if p.SpecialBuild || g.canSpecialBuild(p) {
 				nextPlayer = int(p.Order)
 				g.SetPlayerSpecialBuild(g.Players[nextPlayer], false)
 				break

@@ -67,11 +67,14 @@ Status: Implemented for Base. Applies when a game starts with 5 or more players 
 
 - Board: if the selected map is `Base`, the game switches to `Base 5-6 Players` at start. This 30-hex board has rows of 3-4-5-6-5-4-3: 6 forest, 6 pasture, 6 fields, 5 hills, 5 mountains, 2 deserts, 28 number tokens, and 11 harbors (5 generic 3:1, 2 wool 2:1, one 2:1 each for wood, brick, wheat, ore). Other maps are left as chosen. Hosts can also pick `Base 5-6 Players` directly for any player count.
 - Bank: 24 of each resource (all modes) and a 34-card development deck (20 Knight, 5 VP, 3 Road Building, 3 Year of Plenty, 3 Monopoly) in Base/Seafarers.
-- Special Build Phase: lobby turns `SpecialBuild` on when max players is above 4 (already implemented).
+- Special Build Phase: lobby turns `SpecialBuild` on when max players is above 4. After each player ends their turn, every other player in turn order who can build something right now (a legal Road, Settlement or City they can pay for, or a Development Card while the deck has cards) gets a Special Build turn; players who can't build anything are skipped so the round doesn't wait on their timers. In that turn the player may build and buy Development Cards but may not trade (with players or the bank/harbors) or play Development Cards. End Turn passes. The status panel shows "Special Build Phase: <name> may build". There is no request button any more (`game.canSpecialBuild`, `game/actions.go` `EndTurn`).
+- Bots take their Special Build turn too: they build or buy, skip all trading and Development Card play, then pass (`game/ai.go`).
 - Lobby: the Max Players stepper (2-6) sits on the main settings screen, not under Extra Options. Solo games fill every seat up to Max Players with bots. Players can also join under their own name (3-19 letters/numbers) instead of one of the four preset profiles, so up to 6 people can play.
 - In game, the player panel stack and the board zoom shrink to fit the screen when there are 5-6 players.
 
-Primary references: `maps/main.go`, `entities/card.go`, `entities/bank.go`, `game/game.go`, `game/five_six_player_test.go`.
+Primary references: `maps/main.go`, `entities/card.go`, `entities/bank.go`, `game/game.go`, `game/actions.go`, `game/ai.go`, `game/five_six_player_test.go`, `game/special_build_phase_test.go`.
+
+Modes offered: this fork plays the base game only (3-4 players plus the 5-6 player extension). The lobby hides the Seafarers and Cities and Knights modes and the Seafarers scenario maps (`ui/components/game.tsx`). Their code is still in the repo but is no longer maintained here.
 
 ## Cities and Knights (`Mode = 2`)
 

@@ -102,13 +102,13 @@ Entry format:
 - Evidence: N/A
 - Next action: run structured Base parity audit and populate entries.
 
-- Area: 5-6 player extension (board, bank, development deck)
+- Area: 5-6 player extension (board, bank, development deck, Special Build Phase)
 - Mode: Base
 - Rulebook: Catan 5-6 Player Extension (not in `docs/rulebooks/`)
-- Repo status: partial
-- Notes: 30-hex board, 11 harbors, 24-card resource supply and 34-card development deck are used for 5+ players. Harbor positions are spaced evenly around the coast rather than copied from the printed frame, and harbor types are shuffled across those positions. Seafarers and Cities and Knights 5-6 player boards are not implemented; their scenario maps are unchanged for 5-6 players.
-- Evidence: `maps/main.go`, `entities/card.go`, `game/five_six_player_test.go`
-- Next action: add 5-6 player maps for Seafarers and Cities and Knights.
+- Repo status: implemented, with deviations below
+- Notes: 30-hex board, 11 harbors, 24-card resource supply and 34-card development deck are used for 5+ players. Harbors sit at 11 fixed coastal spots and the harbor types are shuffled across them, as the rulebook says (it places the harbor markers randomly on the frame's harbors); the spots are spaced evenly round the coast rather than copied from the printed frame pieces. Number tokens are placed at random with no 6 or 8 next to each other, instead of the lettered spiral. Special Build Phase follows the rulebook (every other player in turn order, build and buy only, no trading of any kind, no playing Development Cards) with one deviation: players who cannot build anything at that moment are skipped automatically, so a 6-player round doesn't wait on their timers. Seafarers and Cities and Knights are out of scope for this fork and hidden in the lobby.
+- Evidence: `maps/main.go`, `entities/card.go`, `game/actions.go`, `game/ai.go`, `game/five_six_player_test.go`, `game/special_build_phase_test.go`
+- Next action: none planned.
 
 ### Cities and Knights
 

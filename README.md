@@ -19,10 +19,10 @@ Open source game with mechanics similar to Catan.
 ## Game Modes
 
 - `Basic` (Mode `1`)
-- `Cities and Knights` (Mode `2`)
-- `Seafarers` (Mode `3`)
+- `Cities and Knights` (Mode `2`, hidden in the lobby in this fork)
+- `Seafarers` (Mode `3`, hidden in the lobby in this fork)
 
-Base games with 5-6 players automatically use the `Base 5-6 Players` board (30 hexes, 11 harbors) with the larger bank and development deck, plus the Special Build Phase.
+Base games with 5-6 players automatically use the `Base 5-6 Players` board (30 hexes, 11 harbors) with the larger bank and development deck, plus the Special Build Phase, which is offered automatically to every player who can build after each turn. The lobby offers the base game only; Seafarers and Cities and Knights are hidden in this fork.
 
 ### Seafarers MVP
 
