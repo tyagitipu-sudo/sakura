@@ -24,10 +24,6 @@ Open source game with mechanics similar to Catan.
 
 Base games with 5-6 players automatically use the `Base 5-6 Players` board (30 hexes, 11 harbors) with the larger bank and development deck, plus the Special Build Phase.
 
-### Table mode (separate project)
-
-`table-mode/` is a separate projector board for in-person games with real cards and pieces. It is not part of the online game: it has its own build, and runs as one offline HTML file (for example on a Raspberry Pi). See `table-mode/README.md`.
-
 ### Seafarers MVP
 
 The current Seafarers rollout includes:
