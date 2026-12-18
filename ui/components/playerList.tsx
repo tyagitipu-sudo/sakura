@@ -90,7 +90,7 @@ const PlayerList: FunctionComponent<{
             {usernameModal.component}
 
             {lobbyState.order >= 0 && (
-                <div className="mb-3 rounded-xl border border-[color:var(--ui-border)] px-3 py-2">
+                <div className="mb-3 rounded-xl border border-[color:var(--ui-border-soft)] px-3 py-2">
                     <div className="text-xs uppercase tracking-[0.06em] text-[color:var(--ui-ivory-soft)] mb-2">
                         Your color
                     </div>

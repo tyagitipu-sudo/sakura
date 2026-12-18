@@ -44,6 +44,7 @@ Source: `entities/game_mode.go`, `ui/src/lobby.ts`.
   - `Longest Road`: +2 VP (roads; Seafarers extends to roads+ships as trade route behavior)
   - `Largest Army`: +2 VP (tracked in Base and Seafarers via played Knight development cards)
 - Player colours: each player picks a colour in the lobby from six options (red, blue, orange, green, purple, cyan; `entities.PlayerColors`). Colours are unique per lobby; new players and bots get the first free one. The chosen colour is applied at game start and journalled (`JSetColor`).
+- End of game: every player sees the standings, awards, per-player match stats and a dice histogram. Rematch opens a new lobby with the same settings, seat count and bots; New game returns to the lobby list.
 - Timer is server-authoritative and snapshot-based (`StateSeq`, `TimerPhaseId`, `TimerEndsAtMs`, `ServerNowMs`).
 - Active (non-spectator) players can toggle a manual pause/resume state; while paused, turn timer progression is frozen.
 

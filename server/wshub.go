@@ -43,6 +43,13 @@ type WsHub struct {
 
 	// List of banned users
 	BannedUsers sync.Map
+
+	// RematchID is the lobby created by "Rematch" after this game ended.
+	RematchID string
+
+	// PendingBots are added when the first player (the host) opens a
+	// rematch lobby, so the host keeps seat 0.
+	PendingBots int
 }
 
 func (h *WsHub) syncSettingsMapDefinition() {

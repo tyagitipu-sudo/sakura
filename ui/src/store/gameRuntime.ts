@@ -1,3 +1,4 @@
+import * as sounds from "../sounds";
 import * as board from "../board";
 import * as dice from "../dice";
 import * as state from "../state";
@@ -13,7 +14,7 @@ import { chatMessage } from "../chat";
 import * as tsg from "../../tsg";
 import { initialize as initializeSettings } from "../settings";
 import { relayoutHUD } from "../hudRelayout";
-import { handleGameOver } from "../game-over";
+import { handleGameOver, handleRematch } from "../game-over";
 import {
     getCommandHub,
     getThisPlayerOrder,
@@ -24,6 +25,27 @@ import { MSG_RES_TYPE, WsResponse } from "../sock";
 
 let lastKnownMyDevCardsTotal = 0;
 let lastAppliedGameStateSeq = 0;
+/** Sound effects for live game events (not for replayed history). */
+function playEventSound(event: tsg.GameEvent) {
+    switch (event.Type) {
+        case "build_placed":
+            sounds.play(sounds.SOUND.BUILD);
+            return;
+        case "dev_card_bought":
+            sounds.play(sounds.SOUND.BUY_CARD);
+            return;
+        case "player_trade_completed":
+        case "bank_trade_completed":
+            sounds.play(sounds.SOUND.TRADE);
+            return;
+        case "robber_moved":
+            sounds.play(sounds.SOUND.ROBBER);
+            return;
+        default:
+            return;
+    }
+}
+
 let pendingGameEventHistory: tsg.GameEventHistory | null = null;
 
 function tryApplyPendingGameEventHistory() {
@@ -222,9 +244,12 @@ export function handleGameRuntimeMessage(msg: WsResponse) {
             notif.showDevCardUse(info);
             return;
 
-        case MSG_RES_TYPE.GAME_EVENT:
-            gameLog.applyGameEvent(new tsg.GameEvent(msg.data));
+        case MSG_RES_TYPE.GAME_EVENT: {
+            const event = new tsg.GameEvent(msg.data);
+            gameLog.applyGameEvent(event);
+            playEventSound(event);
             return;
+        }
 
         case MSG_RES_TYPE.GAME_EVENT_HISTORY:
             pendingGameEventHistory = new tsg.GameEventHistory(msg.data);
@@ -233,6 +258,10 @@ export function handleGameRuntimeMessage(msg: WsResponse) {
 
         case MSG_RES_TYPE.GAME_OVER:
             handleGameOver(new tsg.GameOverMessage(msg.data));
+            return;
+
+        case MSG_RES_TYPE.REMATCH:
+            handleRematch(msg.data);
             return;
 
         case MSG_RES_TYPE.TILE_FOG: {

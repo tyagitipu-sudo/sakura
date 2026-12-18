@@ -18,7 +18,7 @@ const credits: Credit[] = [
         licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
         url: "https://kenney.nl/assets/hexagon-pack",
         usedFor:
-            "Terrain tiles: forest, hills, pasture, fields, mountains and desert. Pasture and fields are recoloured.",
+            "Terrain tiles: forest, hills, pasture, fields, mountains and desert. Forest, pasture and fields are recoloured; sheep on pasture are Twemoji.",
     },
     {
         name: "Twemoji",
@@ -28,6 +28,15 @@ const credits: Credit[] = [
         url: "https://github.com/twitter/twemoji",
         usedFor:
             "Resource icons on the terrain tiles and resource cards (wood, brick, wool, wheat, ore).",
+    },
+    {
+        name: "SFX Kit",
+        author: "Wyzowl (packaged as @fastmotion/sfx)",
+        license: "CC0 1.0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        url: "https://github.com/wyzowl/sfx-kit",
+        usedFor:
+            "All sound effects: dice (mixed from wood and plastic taps), your turn, chat, building, cards, trades, robber, game over and win.",
     },
     {
         name: "game-icons.net",

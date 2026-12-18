@@ -24,6 +24,7 @@ export enum MSG_TYPE {
     ACTION_RESPONSE = "ar",
     SPECIAL_BUILD = "sb",
     TOGGLE_PAUSE = "pg",
+    REMATCH = "rm",
 
     // Lobby messages
     UPDATE_USERNAME = "uu",
@@ -150,6 +151,7 @@ export enum MSG_RES_TYPE {
     ACTION_EXPECTED = "a",
 
     GAME_OVER = "gameover",
+    REMATCH = "rematch",
 
     ERROR = "err",
     END_SESS = "endsess",

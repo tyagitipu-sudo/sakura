@@ -1,3 +1,4 @@
+import * as sounds from "./sounds";
 import * as hand from "./hand";
 import * as PIXI from "pixi.js";
 import * as canvas from "./canvas";
@@ -6,7 +7,6 @@ import * as state from "./state";
 import * as anim from "./animation";
 import * as buttons from "./buttons";
 import * as tsg from "../tsg";
-import { sound } from "@pixi/sound";
 import * as assets from "./assets";
 import { CardType } from "./entities";
 import { getThisPlayerOrder, getCommandHub, isSpectator } from "./ws";
@@ -1247,7 +1247,7 @@ export function showTradeOffer(offer: tsg.TradeOffer) {
         offerObject.container.targetX = offerContainer.x;
         offerContainer.x += tradeOffers.enterAnimationOffsetX;
         anim.requestTranslationAnimation(currentOffers.map((c) => c.container));
-        sound.play("soundTrade");
+        sounds.play(sounds.SOUND.OFFER);
     }
 
     // Make sure everything is okay for handwindow
