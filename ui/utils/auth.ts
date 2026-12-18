@@ -34,7 +34,13 @@ export const signInAndRegister = async (
     if (!output || output.length === 0) {
         return null;
     }
-    const servers = output.map((s: any) => s.url);
+    // This runs on the Next.js server, which can't use a path-only address
+    // ("/gs", used behind the gateway), so reach the game server directly.
+    const internal =
+        process.env.GAME_SERVER_INTERNAL_URL || "http://127.0.0.1:8090";
+    const servers = output.map((s: any) =>
+        String(s.url).startsWith("/") ? internal : s.url,
+    );
 
     let res;
 

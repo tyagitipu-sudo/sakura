@@ -14,6 +14,7 @@ Open source game with mechanics similar to Catan.
 - Set environment variables in `.env` and `.env.local` file in `./ui` folder.
 - Run `go run cmd/server/main.go`. Use `nodemon --signal SIGINT -e go --exec go run --race cmd/server/main.go` to watch backend changes and restart the server automatically.
 - Run `npm run dev` in `./ui` to start the frontend.
+- Windows host with friends joining from anywhere: see `docs/PLAY_ONLINE.md` (`scripts/windows/Play Online.cmd`).
 
 ## Game Modes
 

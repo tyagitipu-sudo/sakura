@@ -68,6 +68,11 @@ The frontend does not hardcode backend server URLs. Instead it:
 
 For local single-server dev, this is typically `http://localhost:8090`.
 
+The URL can also be a path such as `/gs`. Browsers then reach the game server
+on the page's own address through `cmd/gateway`, which is how online play
+works (see [Play Online](./PLAY_ONLINE.md)). Servers whose heartbeat is more
+than 60 seconds old are left out while a live one exists.
+
 ## 4. Auth model
 
 ### Backend JWT (game/backend auth)
