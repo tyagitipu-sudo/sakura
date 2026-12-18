@@ -25,7 +25,7 @@ Used by Go services in `cmd/server/main.go`, `server/*`, and `mango/*`.
 | `FRONTEND_URL` | `http://localhost:3000` | CORS allowed origin (`server/server.go`) |
 | `HOST` | `0.0.0.0` | Backend bind host (`server/server.go`) |
 | `PORT` | `8090` | Backend bind port (`server/server.go`) |
-| `SERVER_URL` | `http://localhost:8090` | Value stored in servers registry heartbeat (`server/server.go`) |
+| `SERVER_URL` | `http://localhost:8090` | Address browsers use for the game server, stored in the servers registry (`server/server.go`). A path such as `/gs` means "on the page's own address", behind `cmd/gateway` ([Play Online](./PLAY_ONLINE.md)) |
 | `AWS_REGION` | `us-east-1` | Passed to registry register call (currently informational in local flow) |
 | `MONGO_USER` | `root` | Used by `docker-compose.yml` for Mongo init |
 | `MONGO_PASSWORD` | `root` | Used by `docker-compose.yml` for Mongo init |
@@ -64,6 +64,7 @@ Used by Next.js pages and API routes in `ui/*`.
 | `GOOGLE_ID` | `<client-id>` | Google OAuth provider in `ui/pages/api/auth/[...nextauth].ts` |
 | `GOOGLE_SECRET` | `<client-secret>` | Google OAuth provider in `ui/pages/api/auth/[...nextauth].ts` |
 | `NEXT_PUBLIC_GA_ID` | `<ga-id>` | Google Analytics tag helper (`ui/utils/gtag.ts`) |
+| `GAME_SERVER_INTERNAL_URL` | `http://127.0.0.1:8090` | Game server address for Next.js API routes when `SERVER_URL` is a path (default shown) |
 
 ### Example `ui/.env.local`
 

@@ -15,6 +15,7 @@ import {
     setSocketState,
 } from "../src/store/connectionSlice";
 import { applyWsMessage, resetLobbyState } from "../src/store/lobbySlice";
+import { gameSocketUrl } from "../utils/socketUrl";
 
 export function useLobbySession(gameId: string | undefined) {
     const [token] = useAnonymousAuth();
@@ -45,11 +46,7 @@ export function useLobbySession(gameId: string | undefined) {
             return;
         }
 
-        const proto = gameServer.includes("https") ? "wss" : "ws";
-        const url = `${proto}://${gameServer.replace(
-            /^https?\:\/\//i,
-            "",
-        )}/socket?id=${gameId}&token=${token}`;
+        const url = gameSocketUrl(gameServer, `id=${gameId}&token=${token}`);
 
         const transport = createTransportClient(url, {
             onOpen: () => {

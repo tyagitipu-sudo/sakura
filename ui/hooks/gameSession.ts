@@ -20,6 +20,7 @@ import {
 } from "../src/store/gameRuntime";
 import * as gameLog from "../src/gameLog";
 import { showErrorWindow } from "../src/windows";
+import { gameSocketUrl } from "../utils/socketUrl";
 
 export function useGameSession(gameId: string, order: number) {
     const [token] = useAnonymousAuth();
@@ -36,11 +37,7 @@ export function useGameSession(gameId: string, order: number) {
             return;
         }
 
-        const proto = gameServer.includes("https") ? "wss" : "ws";
-        const url = `${proto}://${gameServer.replace(
-            /^https?\:\/\//i,
-            "",
-        )}/socket?id=${gameId}&token=${token}`;
+        const url = gameSocketUrl(gameServer, `id=${gameId}&token=${token}`);
 
         const transport = createTransportClient(url, {
             onOpen: () => {

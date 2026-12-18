@@ -129,10 +129,20 @@ export const gamesList = async (stage: string, userId?: string) => {
     }
 };
 
+// Game servers heartbeat every 10 seconds. Entries older than this belong to
+// servers that stopped (or ran under an old address) and would send players
+// to a dead address, so they are left out while a live one exists.
+const SERVER_STALE_MS = 60 * 1000;
+
 export const serversList = async () => {
     const collection = await getServersCollection();
     if (collection) {
-        return collection.find().toArray();
+        const all = await collection.find().toArray();
+        const cutoff = Date.now() - SERVER_STALE_MS;
+        const live = all.filter(
+            (s: any) => s.updatedAt && new Date(s.updatedAt).getTime() >= cutoff,
+        );
+        return live.length ? live : all;
     }
 };
 

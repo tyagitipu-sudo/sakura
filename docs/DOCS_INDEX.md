@@ -18,6 +18,7 @@ This folder contains the canonical docs for running and understanding SAKURA loc
 - [Seafarers Parity Checklist](./SEAFARERS_PARITY_CHECKLIST.md): scenario-by-scenario completion status and rollout plan.
 - [UI Migration Checklist](./UI_MIGRATION_CHECKLIST.md): architecture migration status + parity checklist.
 - [Troubleshooting](./TROUBLESHOOTING.md): common local setup and runtime issues.
+- [Play Online](./PLAY_ONLINE.md): Windows launcher, one-address gateway and a free Cloudflare link so friends can join from anywhere.
 
 ## Recommended Reading Order
 
