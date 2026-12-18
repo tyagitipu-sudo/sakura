@@ -149,27 +149,31 @@ type (
 	}
 )
 
-func GetColor(order uint16) string {
-	colors := [6]string{"#ff0000", "#00ff00", "#0000ff", "#ffff00", "#fc41ec", "#26eded"}
-	if order >= 6 {
-		return "#ff0000"
+// PlayerColors is the palette players can pick from in the lobby. Every
+// colour has matching piece art in the UI (see ui/utils/index.ts).
+var PlayerColors = [6]string{"#ff0000", "#0000ff", "#ff7a00", "#00ff00", "#fc41ec", "#26eded"}
+
+// IsPlayerColor reports whether c is one of the selectable player colours.
+func IsPlayerColor(c string) bool {
+	for _, pc := range PlayerColors {
+		if strings.EqualFold(pc, c) {
+			return true
+		}
 	}
-	return colors[order]
+	return false
 }
 
-func GetColorByUsernameOrOrder(username string, order uint16) string {
-	switch strings.ToLower(username) {
-	case "jethro7194":
-		return "#0000ff" // blue
-	case "kopstiklapsa":
-		return "#ff7a00" // orange
-	case "staxtoputa":
-		return "#ffffff" // white
-	case "giorgaros":
-		return "#ff0000" // red
-	default:
-		return GetColor(order)
+func GetColor(order uint16) string {
+	if order >= uint16(len(PlayerColors)) {
+		return PlayerColors[0]
 	}
+	return PlayerColors[order]
+}
+
+// GetColorByUsernameOrOrder is kept for older journals; colours are now
+// chosen in the lobby and default to the seat order.
+func GetColorByUsernameOrOrder(username string, order uint16) string {
+	return GetColor(order)
 }
 
 func NewPlayer(g GameMode, id, username string, order uint16) (*Player, error) {

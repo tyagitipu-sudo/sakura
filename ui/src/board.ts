@@ -23,7 +23,7 @@ import {
     Merchant,
 } from "../tsg";
 import { hexToUrlString } from "../utils";
-import { getCanvasConfig } from "./uiConfig";
+import { getCanvasConfig, getHudConfig } from "./uiConfig";
 
 const KNIGHT_DISPLAY_WIDTH = 37;
 const SETTLEMENT_DISPLAY_WIDTH = 40;
@@ -850,8 +850,8 @@ export function renderClickHighlights() {
     const worldWidth = ss.x + worldPadding * 2;
     const worldHeight = ss.y + worldPadding * 2;
     container.resize(
-        canvas.app.view.width,
-        canvas.app.view.height,
+        canvas.getWidth(),
+        canvas.getHeight(),
         worldWidth,
         worldHeight,
     );
@@ -863,7 +863,30 @@ export function renderClickHighlights() {
         bottom: container.worldHeight * 2,
         underflow: "none",
     });
-    container.moveCenter(ss.x / 2 + 90, ss.y / 2 + 60);
+    // Fit the whole island into the space left of the right rail and above
+    // the hand, so bigger 5-6 player boards are not cut off.
+    const hudConfig = getHudConfig();
+    const railWidth = hudConfig.rightRail.width + hudConfig.padding;
+    const bottomRail = hudConfig.bottomRail.handHeight;
+    const freeWidth = Math.max(200, canvas.getWidth() - railWidth);
+    const freeHeight = Math.max(200, canvas.getHeight() - bottomRail);
+    const bounds = boardContainer.getLocalBounds();
+    const boardWidth = Math.max(bounds.width, ss.x) + 40;
+    const boardHeight = Math.max(bounds.height, ss.y) + 40;
+    const boardCenterX =
+        bounds.width > 0 ? bounds.x + bounds.width / 2 : ss.x / 2 + 90;
+    const boardCenterY =
+        bounds.height > 0 ? bounds.y + bounds.height / 2 : ss.y / 2 + 60;
+    const fitZoom = Math.max(
+        0.45,
+        Math.min(1, freeWidth / boardWidth, freeHeight / boardHeight),
+    );
+    container.clampZoom({ minScale: Math.min(0.6, fitZoom), maxScale: 2 });
+    container.setZoom(fitZoom, true);
+    container.moveCenter(
+        boardCenterX + railWidth / 2 / fitZoom,
+        boardCenterY + bottomRail / 2 / fitZoom,
+    );
     canvas.app.markDirty();
 
     Object.values(board.vertices).forEach(renderVertexHighlightSprite);

@@ -24,6 +24,7 @@ const ChooseProfile: NextPage = () => {
     const router = useRouter();
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
+    const [customName, setCustomName] = useState("");
 
     const returnTo = useMemo(() => {
         const q = router.query.returnTo;
@@ -116,6 +117,44 @@ const ChooseProfile: NextPage = () => {
                             </button>
                         ))}
                     </div>
+
+                    <form
+                        className="mt-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-end"
+                        onSubmit={(event) => {
+                            event.preventDefault();
+                            const name = customName.trim();
+                            if (!/^[\p{L}\p{N}]{3,19}$/u.test(name)) {
+                                setError(
+                                    "Names need 3 to 19 letters or numbers, no spaces.",
+                                );
+                                return;
+                            }
+                            chooseProfile(name);
+                        }}
+                    >
+                        <label className="flex-1 text-left">
+                            <span className="block text-xs uppercase tracking-[0.06em] text-[color:var(--ui-ivory-soft)] mb-1">
+                                Or play under your own name
+                            </span>
+                            <input
+                                className="ui-input"
+                                aria-label="Your name"
+                                placeholder="e.g. Alex"
+                                maxLength={19}
+                                value={customName}
+                                onChange={(event) =>
+                                    setCustomName(event.target.value)
+                                }
+                            />
+                        </label>
+                        <button
+                            type="submit"
+                            disabled={busy || customName.trim().length < 3}
+                            className="ui-button ui-button-primary sm:!w-auto px-6"
+                        >
+                            Play
+                        </button>
+                    </form>
 
                     {error ? (
                         <div className="mt-4 rounded-md border ui-alert-error px-3 py-2 text-sm">

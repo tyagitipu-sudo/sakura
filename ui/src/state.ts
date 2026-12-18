@@ -12,7 +12,7 @@ import * as actions from "./actions";
 import * as windows from "./windows";
 import * as trade from "./trade";
 import * as settingsMenu from "./settings";
-import { buildHUDLayout } from "./hud/layoutEngine";
+import { buildHUDLayout, fitPlayerPanelScale } from "./hud/layoutEngine";
 import type { HUDLayoutResult } from "./hud/types";
 import {
     computeBankPosition,
@@ -92,9 +92,17 @@ function getPlayerPanelWidth() {
 
 function getPlayerPanelScale(playerCount: number) {
     const config = getPlayerPanelConfig();
-    return playerCount > config.crowdedThreshold
-        ? config.scaleCrowded
-        : config.scaleDefault;
+    const preferred =
+        playerCount > config.crowdedThreshold
+            ? config.scaleCrowded
+            : config.scaleDefault;
+    // With 5-6 players the stack can be taller than the space left under
+    // the log, chat and bank, so shrink it to fit the screen.
+    return fitPlayerPanelScale(
+        canvas.getHeight(),
+        getPlayerPanelHeight(playerCount),
+        preferred,
+    );
 }
 
 function getPlayerPanelHeight(playerCount: number) {

@@ -388,9 +388,11 @@ func (ds *MangoStore) ReadJournal(id string) ([][]byte, error) {
 	res.Decode(&m)
 
 	journalBytes := make([][]byte, 0)
-	journal := m["journal"].(bson.A)
+	journal, _ := m["journal"].(bson.A)
 	for _, e := range journal {
-		journalBytes = append(journalBytes, e.(primitive.Binary).Data)
+		if b, ok := e.(primitive.Binary); ok {
+			journalBytes = append(journalBytes, b.Data)
+		}
 	}
 
 	return journalBytes, nil

@@ -2,7 +2,11 @@ import { FunctionComponent, MutableRefObject } from "react";
 import Image from "next/image";
 import { LobbyState } from "../src/store/types";
 import { hexToUrlString } from "../utils";
-import { classNames, playerColors } from "../utils/styles";
+import {
+    classNames,
+    playerColors,
+    PLAYER_COLOR_CHOICES,
+} from "../utils/styles";
 import ReconnectingWebSocket from "reconnecting-websocket";
 import { PencilSquareIcon, XCircleIcon } from "@heroicons/react/24/solid";
 import { UsernameChangeModal } from "./UsernameChangeModal";
@@ -61,9 +65,68 @@ const PlayerList: FunctionComponent<{
         }
     };
 
+    const myColor = lobbyState.players.find(
+        (p) => p.Order === lobbyState.order,
+    )?.Color;
+    const takenColors = new Set(
+        lobbyState.players
+            .filter((p) => p.Order !== lobbyState.order)
+            .map((p) => p.Color.toLowerCase()),
+    );
+
+    const pickColor = (color: string) => {
+        if (socket?.current != null) {
+            const msg: WsMessage = {
+                l: MSG_LOCATION_TYPE.LOBBY,
+                t: MSG_TYPE.SET_COLOR,
+                color,
+            };
+            sendMessage(socket.current, msg);
+        }
+    };
+
     return (
         <div className="grid">
             {usernameModal.component}
+
+            {lobbyState.order >= 0 && (
+                <div className="mb-3 rounded-xl border border-[color:var(--ui-border)] px-3 py-2">
+                    <div className="text-xs uppercase tracking-[0.06em] text-[color:var(--ui-ivory-soft)] mb-2">
+                        Your color
+                    </div>
+                    <div className="flex justify-between gap-1">
+                        {PLAYER_COLOR_CHOICES.map((c) => {
+                            const taken = takenColors.has(c.hex);
+                            const mine = myColor?.toLowerCase() === c.hex;
+                            return (
+                                <button
+                                    key={c.hex}
+                                    type="button"
+                                    title={
+                                        taken
+                                            ? `${c.name} (taken)`
+                                            : c.name
+                                    }
+                                    aria-label={`Pick ${c.name}`}
+                                    aria-pressed={mine}
+                                    disabled={taken || mine}
+                                    onClick={() => pickColor(c.hex)}
+                                    className={classNames(
+                                        "h-8 w-8 rounded-full border-2 transition-transform",
+                                        mine
+                                            ? "border-[color:var(--ui-gold)] scale-110"
+                                            : "border-transparent",
+                                        taken
+                                            ? "opacity-25 cursor-not-allowed"
+                                            : "hover:scale-110 cursor-pointer",
+                                    )}
+                                    style={{ backgroundColor: c.swatch }}
+                                />
+                            );
+                        })}
+                    </div>
+                </div>
+            )}
 
             {orderedPlayers.map((player) => (
                 <div

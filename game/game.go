@@ -646,6 +646,15 @@ func (g *Game) SetUsername(p *entities.Player, username string) {
 	}
 }
 
+// SetColor sets the piece colour of a player chosen in the lobby.
+func (g *Game) SetColor(p *entities.Player, color string) {
+	if !entities.IsPlayerColor(color) {
+		return
+	}
+	p.Color = color
+	g.j.WSetColor(p, color)
+}
+
 func (g *Game) SetId(p *entities.Player, id string) {
 	p.Id = id
 	g.j.WSetId(p, id)

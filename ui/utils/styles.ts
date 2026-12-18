@@ -11,7 +11,22 @@ export const playerColors: { [key: string]: string } = {
     green: "bg-green-200",
     yellow: "bg-yellow-200",
     blue: "bg-blue-200",
+    plum: "bg-fuchsia-200",
+    cyan: "bg-cyan-200",
 };
+
+/**
+ * Colours a player can pick in the lobby. `hex` must match
+ * entities.PlayerColors on the server; `swatch` is how it is shown.
+ */
+export const PLAYER_COLOR_CHOICES: { name: string; hex: string; swatch: string }[] = [
+    { name: "Red", hex: "#ff0000", swatch: "#e53935" },
+    { name: "Blue", hex: "#0000ff", swatch: "#1e63d6" },
+    { name: "Orange", hex: "#ff7a00", swatch: "#f57c00" },
+    { name: "Green", hex: "#00ff00", swatch: "#2fa84f" },
+    { name: "Purple", hex: "#fc41ec", swatch: "#c13fd1" },
+    { name: "Cyan", hex: "#26eded", swatch: "#1fc7c7" },
+];
 
 export const seaBackgroundColor = "bg-blue-400";
 

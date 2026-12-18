@@ -31,6 +31,9 @@ func (hub *WsHub) StartBot() error {
 		return err
 	}
 	client.Player = player
+	if !hub.Game.Initialized {
+		player.Color = hub.pickFreeColor(player.Color, client)
+	}
 
 	if hub.Game.Initialized {
 		gamePlayer, err := hub.Game.ReplacePlayer(player)

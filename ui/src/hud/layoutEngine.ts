@@ -44,6 +44,41 @@ export function computeHandWidthForViewport(canvasWidth: number) {
     );
 }
 
+/**
+ * Top of the free space in the right rail, below the game log, chat lane and
+ * resource bank. Player panels must start at or below this line.
+ */
+export function getPlayerPanelTopLimit(): number {
+    const hud = getHudConfig();
+    return (
+        hud.rightRail.topInset +
+        hud.gameLog.height +
+        hud.gap +
+        hud.chat.laneHeight +
+        hud.gap +
+        hud.resourceBank.height +
+        hud.gap
+    );
+}
+
+/**
+ * Scale for the player panel stack so that every player (up to 6) fits
+ * between the resource bank and the bottom of the screen.
+ */
+export function fitPlayerPanelScale(
+    canvasHeight: number,
+    panelHeight: number,
+    preferredScale: number,
+): number {
+    if (panelHeight <= 0) {
+        return preferredScale;
+    }
+    const available =
+        canvasHeight - getPlayerPanelTopLimit() - getHudConfig().rightRail.bottomInset;
+    const fit = available / panelHeight;
+    return clamp(Math.min(preferredScale, fit), 0.55, preferredScale);
+}
+
 export function buildHUDLayout(context: HUDLayoutContext): HUDLayoutResult {
     const hud = getHudConfig();
     const controls = getControlsConfig();

@@ -6,6 +6,7 @@ import (
 	"sakura/game"
 	"sakura/mango"
 	"sakura/maps"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -251,7 +252,6 @@ func (h *WsHub) Unregister(client *WsClient) {
 			p := key.(*WsClient).Player
 			if p != nil && p.Order > client.Player.Order {
 				p.Order--
-				p.Color = entities.GetColorByUsernameOrOrder(p.Username, p.Order)
 			}
 			return true
 		})
@@ -373,4 +373,32 @@ func (h *WsHub) persistPresence() error {
 		hostId,
 		lastHumanSeenAt,
 	)
+}
+
+// colorTaken reports whether another lobby client already uses color.
+func (h *WsHub) colorTaken(color string, self *WsClient) bool {
+	taken := false
+	h.Clients.Range(func(key, value interface{}) bool {
+		c := key.(*WsClient)
+		if c != self && c.Player != nil && strings.EqualFold(c.Player.Color, color) {
+			taken = true
+			return false
+		}
+		return true
+	})
+	return taken
+}
+
+// pickFreeColor returns preferred if no other lobby client uses it,
+// otherwise the first free colour of the palette.
+func (h *WsHub) pickFreeColor(preferred string, self *WsClient) string {
+	if entities.IsPlayerColor(preferred) && !h.colorTaken(preferred, self) {
+		return preferred
+	}
+	for _, c := range entities.PlayerColors {
+		if !h.colorTaken(c, self) {
+			return c
+		}
+	}
+	return preferred
 }

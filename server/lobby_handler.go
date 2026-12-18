@@ -24,6 +24,7 @@ const (
 	WsLobbyRequestTypeKick                string = "k"
 	WsLobbyRequestTypeReady               string = "r"
 	WsLobbyRequestTypeStartGame           string = "sg"
+	WsLobbyRequestTypeSetColor            string = "sc"
 
 	// Response Types
 	WsLobbyResponseTypePlayers          string = "rr-lp"
@@ -52,7 +53,11 @@ func (ws *WsClient) handleLobby(msg map[string]interface{}) {
 		if ws.Player.Order != 0 || ws.Hub.Game.Initialized || atomic.LoadInt32(&ws.Hub.NumClients) != 1 {
 			return
 		}
-		for i := 0; i < 3; i++ {
+		bots := ws.Hub.Game.Settings.MaxPlayers - 1
+		if bots < 1 {
+			bots = 1
+		}
+		for i := 0; i < bots; i++ {
 			ws.Hub.StartBot()
 		}
 		ws.Hub.Game.Settings.Private = false
@@ -169,6 +174,26 @@ func (ws *WsClient) handleLobby(msg map[string]interface{}) {
 		mapstructure.Decode(msg["ready"], &ws.Ready)
 		ws.Hub.BroadcastLobbyMessage(ws.Hub.GetLobbyPlayersMessage())
 
+	case WsLobbyRequestTypeSetColor:
+		var color string
+		mapstructure.Decode(msg["color"], &color)
+		if !entities.IsPlayerColor(color) {
+			ws.sendLobbyMessage(&entities.Message{
+				Type: entities.MessageTypeError,
+				Data: "invalid color",
+			})
+			return
+		}
+		if ws.Hub.colorTaken(color, ws) {
+			ws.sendLobbyMessage(&entities.Message{
+				Type: entities.MessageTypeError,
+				Data: "that color is already taken",
+			})
+			return
+		}
+		ws.Player.Color = color
+		ws.Hub.BroadcastLobbyMessage(ws.Hub.GetLobbyPlayersMessage())
+
 	case WsLobbyRequestTypeStartGame: // Start Game
 		if ws.Player.Order != 0 {
 			ws.sendLobbyMessage(&entities.Message{
@@ -243,6 +268,7 @@ func startGame(gameId string, numPlayers int32, hub *WsHub) {
 
 		for i, cp := range clientPlayers {
 			hub.Game.SetUsername(hub.Game.Players[playerOrder[i]], cp.Username)
+			hub.Game.SetColor(hub.Game.Players[playerOrder[i]], cp.Color)
 			hub.Game.SetId(hub.Game.Players[playerOrder[i]], cp.Id)
 			cp.Order = uint16(playerOrder[i])
 			hub.Game.Store.WriteGameIdForUser(gameId, cp.Id, &hub.Game.Settings)
