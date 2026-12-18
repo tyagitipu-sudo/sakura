@@ -1,5 +1,6 @@
 import { FunctionComponent, useCallback, useEffect } from "react";
 import * as canvas from "../src/canvas";
+import { cleanupGameOver } from "../src/game-over";
 import { isBrowser } from "../utils";
 import { SOCKET_STATE } from "../src/sock";
 import { useGameSession } from "../hooks/gameSession";
@@ -22,6 +23,7 @@ const Pixi: FunctionComponent<{ gameId: string; order: number }> = ({
         return () => {
             body.style.overflow = prevBodyOverflow;
             documentElement.style.overflow = prevHtmlOverflow;
+            cleanupGameOver();
         };
     }, []);
 

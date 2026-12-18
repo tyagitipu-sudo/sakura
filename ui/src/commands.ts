@@ -35,6 +35,11 @@ export default class CommandHub {
         });
     };
 
+    /** Ask the server for a rematch lobby once the game has ended. */
+    public requestRematch = () => {
+        this.sendGameMessage({ t: socketTypes.MSG_TYPE.REMATCH });
+    };
+
     public buildSettlement = () => {
         this.sendGameMessage({
             t: socketTypes.MSG_TYPE.BUILD,

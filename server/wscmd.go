@@ -27,6 +27,10 @@ func (ws *WsClient) handleMessage(message []byte) {
 	case entities.WsMsgLocationLobby:
 		ws.handleLobby(msg)
 	case entities.WsMsgLocationGame:
+		if msg["t"] == WsGameRequestTypeRematch {
+			ws.handleRematch()
+			return
+		}
 		if !ws.Hub.Game.Initialized {
 			ws.Player.SendMessage(&entities.Message{
 				Type: entities.MessageTypeError,

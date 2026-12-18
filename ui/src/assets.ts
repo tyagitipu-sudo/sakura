@@ -2,7 +2,7 @@ import * as PIXI from "pixi.js";
 import * as canvas from "./canvas";
 import * as windows from "./windows";
 import { ButtonType } from "./buttons";
-import { sound } from "@pixi/sound";
+import { registerSounds } from "./sounds";
 import type { StaticImageData } from "next/image";
 
 export type AssetImage = Pick<
@@ -681,18 +681,8 @@ export async function loadAssets() {
     // Progress bar
     addProgressBar();
 
-    const addSound = (name: string, src: string) => {
-        if (!sound.exists(name)) sound.add(name, src);
-    };
-
     // Sounds
-    await Promise.all([
-        addSound("soundRing", "/assets/shared/sound/ring.wav"),
-        addSound("soundTrade", "/assets/shared/sound/trade.wav"),
-        addSound("soundDice", "/assets/shared/sound/dice.wav"),
-        addSound("soundChat", "/assets/shared/sound/chat.wav"),
-        addSound("soundPlayCard", "/assets/shared/sound/playcard.wav"),
-    ]);
+    registerSounds();
 
     // Progress by number of assets
     const numAssets = Object.keys(tileTex).length;

@@ -903,6 +903,8 @@ export function resetAuthoritativeEvents() {
     lastSevenRollAt = 0;
     authoritativeEventsActive = false;
     lastAppliedGameEventSeq = 0;
+    matchStats.dice.fill(0);
+    matchStats.players = {};
 }
 
 function expandEventCards(cards: tsg.GameEventCard[] | undefined) {
@@ -968,6 +970,93 @@ function activateAuthoritativeEvents() {
     authoritativeEventsActive = true;
 }
 
+/** Per-match statistics shown on the end-of-game screen. */
+export type PlayerMatchStats = {
+    resourcesReceived: number;
+    devCardsBought: number;
+    devCardsPlayed: number;
+    cardsStolen: number;
+    cardsLostToRobber: number;
+    cardsDiscarded: number;
+    trades: number;
+};
+
+const matchStats = {
+    dice: new Array<number>(13).fill(0),
+    players: {} as Record<number, PlayerMatchStats>,
+};
+
+function statsFor(order: number): PlayerMatchStats {
+    if (!matchStats.players[order]) {
+        matchStats.players[order] = {
+            resourcesReceived: 0,
+            devCardsBought: 0,
+            devCardsPlayed: 0,
+            cardsStolen: 0,
+            cardsLostToRobber: 0,
+            cardsDiscarded: 0,
+            trades: 0,
+        };
+    }
+    return matchStats.players[order];
+}
+
+/** Dice roll counts (index = total, 2..12) and per-player stats. */
+export function getMatchStats() {
+    return {
+        dice: [...matchStats.dice],
+        players: { ...matchStats.players },
+    };
+}
+
+function recordMatchStats(event: tsg.GameEvent) {
+    const actorOrder = Number(event.ActorOrder ?? -1);
+    const targetOrder = Number(event.TargetOrder ?? -1);
+    const counterpartyOrder = Number(event.CounterpartyOrder ?? -1);
+    const count = (cards: any) => expandEventCards(cards).length;
+    switch (event.Type) {
+        case "dice_rolled": {
+            const total =
+                Number(event.RedRoll || 0) + Number(event.WhiteRoll || 0);
+            if (total >= 2 && total <= 12) {
+                matchStats.dice[total]++;
+            }
+            return;
+        }
+        case "resources_received":
+            statsFor(actorOrder).resourcesReceived += count(event.Resources);
+            return;
+        case "dev_card_bought":
+            statsFor(actorOrder).devCardsBought++;
+            return;
+        case "dev_card_played":
+            statsFor(actorOrder).devCardsPlayed++;
+            return;
+        case "cards_stolen": {
+            const n = Math.max(1, count(event.Resources));
+            statsFor(actorOrder).cardsStolen += n;
+            if (targetOrder >= 0) {
+                statsFor(targetOrder).cardsLostToRobber += n;
+            }
+            return;
+        }
+        case "cards_discarded":
+            statsFor(actorOrder).cardsDiscarded += count(event.Resources);
+            return;
+        case "player_trade_completed":
+            statsFor(actorOrder).trades++;
+            if (counterpartyOrder >= 0) {
+                statsFor(counterpartyOrder).trades++;
+            }
+            return;
+        case "bank_trade_completed":
+            statsFor(actorOrder).trades++;
+            return;
+        default:
+            return;
+    }
+}
+
 function applyAuthoritativeGameEvent(event: tsg.GameEvent) {
     activateAuthoritativeEvents();
 
@@ -978,6 +1067,7 @@ function applyAuthoritativeGameEvent(event: tsg.GameEvent) {
         }
         lastAppliedGameEventSeq = seq;
     }
+    recordMatchStats(event);
 
     flushPendingCardMoves();
 

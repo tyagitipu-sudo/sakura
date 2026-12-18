@@ -45,6 +45,9 @@ func (ws *WsClient) handleLobby(msg map[string]interface{}) {
 
 	switch msg["t"] {
 	case WsLobbyRequestTypeInit:
+		if ws.Player.Order == 0 && ws.Hub.PendingBots > 0 {
+			ws.Hub.addPendingBots()
+		}
 		ws.Hub.BroadcastLobbyMessage(ws.Hub.GetLobbyPlayersMessage())
 		ws.Hub.BroadcastLobbyMessage(ws.Hub.GetLobbySettingsMessage())
 		go func() { ws.sendLobbyMessage(ws.GetLobbySettingsOptionsMessage()) }()
